@@ -160,3 +160,4 @@ body.news .skip { background: #d7141a; }
 .pin-photo .pin-play { position: relative; z-index: 1; }
 .pin-photo { place-items: end; padding: 14px; }
 .pin-photo .pin-play { width: 56px; height: 56px; font-size: 1.3rem; }
+.pin-lema { color: #ff5a5f !important; font-weight: 800; font-size: 1.05rem !important; }
