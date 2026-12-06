@@ -137,3 +137,20 @@ body.news .skip { background: #d7141a; }
 .pin-play { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: #fff; color: #d7141a; font-size: 1.8rem; padding-left: 6px; box-shadow: 0 10px 40px rgba(0, 0, 0, .5); transition: transform .15s; }
 .feed-pin:hover .pin-play { transform: scale(1.08); }
 @media (min-width: 900px) { .feed .feed-pin .pin-visual { flex: 1; aspect-ratio: auto; min-height: 260px; } }
+
+/* Videos diarios en "Últimas noticias" */
+.vcard:hover { transform: none; }
+.vcard-video { display: block; width: 100%; aspect-ratio: 1 / 1; background: #000; object-fit: cover; }
+.vcard .post-body { padding: 12px 16px 14px; }
+.vmore { align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 28px; background: linear-gradient(160deg, #2a0d10, #151924 70%); min-height: 220px; }
+.vmore strong { font-size: 1.2rem; color: #fff; }
+.vmore span:last-child { color: #ff5a5f; font-weight: 700; font-size: .9rem; }
+
+/* Dos tarjetas grandes lado a lado: Némesis (Odysee) y lista de YouTube */
+@media (min-width: 900px) {
+  .feed:has(.feed-pin-yt) { grid-template-columns: 1fr 1fr; }
+  .feed:has(.feed-pin-yt) .post:first-child { grid-column: auto; grid-row: auto; }
+  .feed:has(.feed-pin-yt) .post:first-child h3 { font-size: 1.5rem; }
+}
+.feed-pin-yt .pin-visual { background: radial-gradient(circle at 30% 30%, #ff3b3b 0, #8a0000 45%, #120404 100%); }
+.feed-pin-yt h3 { font-size: 1.5rem; }

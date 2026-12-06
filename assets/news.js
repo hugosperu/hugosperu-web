@@ -62,6 +62,8 @@
     if (!posts.length) return;
 
     var feed = document.getElementById('feed');
+    // "Últimas noticias" ahora muestra videos fijos; los blogs solo alimentan la barra "Última hora".
+    if (feed && feed.getAttribute('data-auto') === 'blogs') {
     var frag = document.createDocumentFragment();
     posts.slice(0, MAX_FEED).forEach(function (p) {
       var a = el('a', 'post');
@@ -87,6 +89,7 @@
     });
     [].slice.call(feed.children).forEach(function (c) { if (!c.classList.contains('feed-pin')) feed.removeChild(c); });
     feed.appendChild(frag);
+    }
 
     var tk = document.getElementById('ticker');
     tk.innerHTML = '';
