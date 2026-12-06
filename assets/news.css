@@ -145,3 +145,12 @@ body.news .skip { background: #d7141a; }
 .vmore { align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 28px; background: linear-gradient(160deg, #2a0d10, #151924 70%); min-height: 220px; }
 .vmore strong { font-size: 1.2rem; color: #fff; }
 .vmore span:last-child { color: #ff5a5f; font-weight: 700; font-size: .9rem; }
+
+/* Dos tarjetas grandes lado a lado: Némesis (Odysee) y lista de YouTube */
+@media (min-width: 900px) {
+  .feed:has(.feed-pin-yt) { grid-template-columns: 1fr 1fr; }
+  .feed:has(.feed-pin-yt) .post:first-child { grid-column: auto; grid-row: auto; }
+  .feed:has(.feed-pin-yt) .post:first-child h3 { font-size: 1.5rem; }
+}
+.feed-pin-yt .pin-visual { background: radial-gradient(circle at 30% 30%, #ff3b3b 0, #8a0000 45%, #120404 100%); }
+.feed-pin-yt h3 { font-size: 1.5rem; }
