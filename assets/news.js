@@ -1,0 +1,92 @@
+/* Titulares automáticos: lee las últimas entradas públicas de los blogs de WordPress.com
+   y las muestra en "Últimas noticias" y en la barra "Última hora".
+   Si algo falla, se quedan las tarjetas fijas que ya trae el HTML. */
+(function () {
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  var SITES = [
+    ['nemesis.art.blog', 'Geopolítica'],
+    ['podersindical2030.wordpress.com', 'Política nacional'],
+    ['hpeteknoia.wordpress.com', 'Tecnología e IA'],
+    ['bitcoindinerovirtualdelfuturo.wordpress.com', 'Economía digital'],
+    ['transhumanismo2030.wordpress.com', 'Futuro'],
+    ['acasico.data.blog', 'Ciencia'],
+    ['berepaiocol.wordpress.com', 'Historia'],
+    ['talentoyautoestima.wordpress.com', 'Mente']
+  ];
+  var PER_SITE = 3, MAX_FEED = 9, MAX_TICKER = 8;
+  var API = 'https://public-api.wordpress.com/rest/v1.1/sites/';
+  var FIELDS = 'title,URL,date,excerpt,featured_image';
+
+  function text(html) {
+    var d = document.createElement('div');
+    d.innerHTML = html || '';
+    return (d.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+  function cut(s, n) { return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s; }
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt) e.textContent = txt;
+    return e;
+  }
+  function safeUrl(u) { return /^https:\/\//.test(u || '') ? u : null; }
+  function photon(u) {
+    u = safeUrl(u);
+    if (!u) return null;
+    return 'https://i0.wp.com/' + u.replace(/^https:\/\//, '').split('?')[0] + '?w=800&quality=80';
+  }
+  var fmt = new Intl.DateTimeFormat('es-PE', { day: 'numeric', month: 'short', year: 'numeric' });
+
+  function load(site) {
+    var ctrl = 'AbortController' in window ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+    return fetch(API + site[0] + '/posts/?number=' + PER_SITE + '&fields=' + FIELDS, ctrl ? { signal: ctrl.signal } : {})
+      .then(function (r) { clearTimeout(t); return r.ok ? r.json() : { posts: [] }; })
+      .then(function (j) { return (j.posts || []).map(function (p) { p._tag = site[1]; return p; }); })
+      .catch(function () { clearTimeout(t); return []; });
+  }
+
+  if (!window.fetch) return;
+  Promise.all(SITES.map(load)).then(function (lists) {
+    var posts = [].concat.apply([], lists)
+      .filter(function (p) { return safeUrl(p.URL) && p.title; })
+      .sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
+    if (!posts.length) return;
+
+    var feed = document.getElementById('feed');
+    var frag = document.createDocumentFragment();
+    posts.slice(0, MAX_FEED).forEach(function (p) {
+      var a = el('a', 'post');
+      a.href = p.URL; a.target = '_blank'; a.rel = 'noopener';
+      var img = photon(p.featured_image);
+      if (img) {
+        var i = el('img', 'post-img'); i.src = img; i.alt = ''; i.loading = 'lazy';
+        i.onerror = function () { i.replaceWith(el('div', 'post-img')); };
+        a.appendChild(i);
+      } else {
+        a.appendChild(el('div', 'post-img'));
+      }
+      var b = el('div', 'post-body');
+      var m = el('span', 'post-meta', p._tag);
+      var d = new Date(p.date);
+      if (!isNaN(d)) { var tm = el('time', null, fmt.format(d)); tm.dateTime = p.date; m.appendChild(tm); }
+      b.appendChild(m);
+      b.appendChild(el('h3', null, text(p.title)));
+      var ex = cut(text(p.excerpt), 160);
+      if (ex) b.appendChild(el('p', null, ex));
+      a.appendChild(b);
+      frag.appendChild(a);
+    });
+    feed.innerHTML = '';
+    feed.appendChild(frag);
+
+    var tk = document.getElementById('ticker');
+    tk.innerHTML = '';
+    posts.slice(0, MAX_TICKER).forEach(function (p) {
+      var a = el('a', null, p._tag + ': ' + text(p.title));
+      a.href = p.URL; a.target = '_blank'; a.rel = 'noopener';
+      tk.appendChild(a);
+    });
+  });
+})();

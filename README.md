@@ -8,7 +8,9 @@ Netlify, GitHub Pages o cualquier servidor de archivos.
 
 ```
 hugosperu-web/
-├── index.html                  Portada: hero, 17 materias, estudio, contacto
+├── index.html                  Portada de noticias: última hora, titulares automáticos, temas, videos
+├── materias/index.html         Biblioteca legal: las 17 materias y "El estudio"
+├── assets/news.css, news.js    Estilo de la portada y carga de titulares desde WordPress.com
 ├── aviso-de-privacidad.html    Aviso de privacidad (Ley 29733)
 ├── 404.html                    Página de error
 ├── staticwebapp.config.json    Cabeceras de seguridad, rutas y 404 (solo Azure SWA)
