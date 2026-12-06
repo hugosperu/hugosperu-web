@@ -14,7 +14,9 @@
     ['berepaiocol.wordpress.com', 'Historia'],
     ['talentoyautoestima.wordpress.com', 'Mente']
   ];
-  var PER_SITE = 3, MAX_FEED = 9, MAX_TICKER = 8;
+  var PER_SITE = 3, MAX_FEED = 8, MAX_TICKER = 8;
+  // Entradas que no deben salir en "Últimas noticias" (título exacto, sin importar mayúsculas).
+  var HIDE = ['dios o dioses del universo'];
   var API = 'https://public-api.wordpress.com/rest/v1.1/sites/';
   var FIELDS = 'title,URL,date,excerpt,featured_image,content';
 
@@ -55,7 +57,7 @@
   if (!window.fetch) return;
   Promise.all(SITES.map(load)).then(function (lists) {
     var posts = [].concat.apply([], lists)
-      .filter(function (p) { return safeUrl(p.URL) && p.title; })
+      .filter(function (p) { return safeUrl(p.URL) && p.title && HIDE.indexOf(text(p.title).toLowerCase()) < 0; })
       .sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
     if (!posts.length) return;
 
@@ -83,7 +85,7 @@
       a.appendChild(b);
       frag.appendChild(a);
     });
-    feed.innerHTML = '';
+    [].slice.call(feed.children).forEach(function (c) { if (!c.classList.contains('feed-pin')) feed.removeChild(c); });
     feed.appendChild(frag);
 
     var tk = document.getElementById('ticker');

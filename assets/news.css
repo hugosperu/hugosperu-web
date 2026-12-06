@@ -129,3 +129,11 @@ body.news .skip { background: #d7141a; }
 .cita-list li.on { background: #d7141a; color: #fff; font-weight: 700; }
 .cita-list li::before { content: "▶  "; font-size: .7rem; }
 .cita-more { display: block; text-align: center; margin-top: 8px; font-size: .85rem; font-weight: 700; color: #ff5a5f; text-decoration: none; }
+
+/* Tarjeta fija destacada (Némesis en Odysee) */
+.feed-pin { border-color: #d7141a; }
+.pin-visual { position: relative; aspect-ratio: 16 / 10; display: grid; place-items: center; background: radial-gradient(circle at 30% 30%, #ff2d33 0, #7a0a0e 45%, #12060a 100%); overflow: hidden; }
+.pin-brand { position: absolute; bottom: 10px; left: 16px; font-weight: 900; letter-spacing: .2em; font-size: clamp(1.6rem, 5vw, 3.2rem); color: rgba(255, 255, 255, .14); }
+.pin-play { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: #fff; color: #d7141a; font-size: 1.8rem; padding-left: 6px; box-shadow: 0 10px 40px rgba(0, 0, 0, .5); transition: transform .15s; }
+.feed-pin:hover .pin-play { transform: scale(1.08); }
+@media (min-width: 900px) { .feed .feed-pin .pin-visual { flex: 1; aspect-ratio: auto; min-height: 260px; } }
