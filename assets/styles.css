@@ -613,3 +613,9 @@ a { color: var(--navy-2); }
 .crumbs a { color: #cfdae5; }
 .crumbs a:hover { color: #ffffff; }
 .crumbs span { color: #d9bb7d; }
+
+/* ---------- Página de materias ---------- */
+.lr-cols .lr { columns: 1; column-gap: 40px; }
+@media (min-width: 700px) { .lr-cols .lr { columns: 2; } }
+@media (min-width: 1000px) { .lr-cols .lr { columns: 3; } }
+.lr-cols .lr li { break-inside: avoid; }
