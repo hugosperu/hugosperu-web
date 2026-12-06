@@ -95,3 +95,37 @@
     });
   });
 })();
+
+/* Reproductor CITA GEOPOLÍTICA: pasa los videos de la lista uno tras otro. */
+(function () {
+  var video = document.getElementById('cita-video');
+  var list = document.getElementById('cita-list');
+  var sound = document.getElementById('cita-sound');
+  if (!video || !list) return;
+  var items = [].slice.call(list.querySelectorAll('li[data-src]'));
+  if (!items.length) return;
+  var i = 0;
+  function play(n, user) {
+    i = (n + items.length) % items.length;
+    items.forEach(function (li, k) { li.classList.toggle('on', k === i); li.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    video.poster = items[i].getAttribute('data-poster') || '';
+    video.src = items[i].getAttribute('data-src');
+    video.loop = items.length === 1;
+    var p = video.play();
+    if (p && p.catch) p.catch(function () {});
+    if (user) items[i].scrollIntoView({ block: 'nearest' });
+  }
+  items.forEach(function (li, k) {
+    li.tabIndex = 0;
+    li.addEventListener('click', function () { play(k, true); });
+    li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(k, true); } });
+  });
+  video.addEventListener('ended', function () { play(i + 1); });
+  sound.addEventListener('click', function () {
+    video.muted = !video.muted;
+    sound.textContent = video.muted ? '🔇' : '🔊';
+    sound.setAttribute('aria-label', video.muted ? 'Activar sonido' : 'Silenciar');
+    if (!video.muted) video.play();
+  });
+  play(0);
+})();
