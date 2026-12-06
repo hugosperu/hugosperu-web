@@ -114,3 +114,18 @@ body.news .skip { background: #d7141a; }
 .post > div.post-img { display: none; }
 @media (min-width: 900px) { .feed .post:first-child > div.post-img { display: block; flex: 1; aspect-ratio: auto; min-height: 220px; } }
 .ticker-move { animation-delay: -6s; }
+
+/* Portada con videos CITA GEOPOLÍTICA al costado */
+.nhero-grid { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 960px) { .nhero-grid { grid-template-columns: minmax(0, 1fr) 420px; gap: 56px; } }
+.cita { background: #12151d; border: 1px solid #2a3040; border-radius: 20px; padding: 14px; box-shadow: 0 30px 60px -25px rgba(215, 20, 26, .45); width: 100%; max-width: 440px; justify-self: center; }
+.cita-head { display: flex; align-items: center; gap: 8px; font-weight: 900; letter-spacing: .12em; font-size: .8rem; color: #fff; padding: 2px 4px 10px; }
+.cita-screen { position: relative; aspect-ratio: 1 / 1; margin: 0 auto; border-radius: 14px; overflow: hidden; background: #000; }
+.cita-screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cita-sound { position: absolute; right: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .6); color: #fff; font-size: 1.1rem; cursor: pointer; }
+.cita-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 132px; overflow-y: auto; }
+.cita-list li { font-size: .84rem; color: #aab2c0; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+.cita-list li:hover { background: #1b2030; color: #fff; }
+.cita-list li.on { background: #d7141a; color: #fff; font-weight: 700; }
+.cita-list li::before { content: "▶  "; font-size: .7rem; }
+.cita-more { display: block; text-align: center; margin-top: 8px; font-size: .85rem; font-weight: 700; color: #ff5a5f; text-decoration: none; }

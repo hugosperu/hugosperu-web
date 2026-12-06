@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0b0d12">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/styles.css?v=20261206">
-<link rel="stylesheet" href="/assets/news.css?v=20261206">
+<link rel="stylesheet" href="/assets/news.css?v=20261206d">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PE">
 <meta property="og:title" content="HUGOSPERU · Noticias que importan, sin filtro">
@@ -64,7 +64,8 @@
 <main id="contenido">
 
   <section class="nhero" id="inicio">
-    <div class="wrap">
+    <div class="wrap nhero-grid">
+      <div class="nhero-text">
       <p class="kicker"><span class="dot" aria-hidden="true"></span> En vivo desde el Perú para el mundo</p>
       <h1>Las noticias que importan.<br><span>Sin filtro.</span></h1>
       <p class="nlead">Geopolítica, política nacional, inteligencia artificial y economía digital. Lo que los grandes medios callan, explicado claro y directo.</p>
@@ -72,6 +73,21 @@
         <a class="btn btn-red" href="#noticias">Ver últimas noticias</a>
         <a class="btn btn-outline" href="https://www.tiktok.com/@hugosperu.com" target="_blank" rel="noopener">Síguenos en TikTok</a>
       </div>
+      </div>
+
+      <!-- CITA GEOPOLÍTICA: para añadir un video, súbelo a img/cita/ y agrega una línea <li> arriba del todo (el más nuevo primero). Se reproducen en orden. -->
+      <aside class="cita" aria-label="Videos de CITA GEOPOLÍTICA">
+        <div class="cita-head"><span class="dot" aria-hidden="true"></span> CITA GEOPOLÍTICA</div>
+        <div class="cita-screen">
+          <video id="cita-video" muted playsinline autoplay preload="metadata"></video>
+          <button class="cita-sound" id="cita-sound" type="button" aria-label="Activar sonido">🔇</button>
+        </div>
+        <ol class="cita-list" id="cita-list">
+          <li data-src="/img/cita/CITA_GEOPOLITICA_2026-12-06.mp4" data-poster="/img/cita/CITA_GEOPOLITICA_2026-12-06.jpg">Geopolítica y Perú · 6 dic 2026</li>
+          <li data-src="/img/cita/CITA_GEOPOLITICA_2026-12-05.mp4" data-poster="/img/cita/CITA_GEOPOLITICA_2026-12-05.jpg">Geopolítica y Perú · 5 dic 2026</li>
+        </ol>
+        <a class="cita-more" href="https://www.tiktok.com/@hugosperu.com" target="_blank" rel="noopener">Más videos en TikTok →</a>
+      </aside>
     </div>
   </section>
 
@@ -268,6 +284,6 @@
   </svg>
 </a>
 
-<script src="/assets/news.js?v=20261206b" defer></script>
+<script src="/assets/news.js?v=20261206d" defer></script>
 </body>
 </html>
