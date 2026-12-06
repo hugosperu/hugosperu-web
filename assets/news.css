@@ -154,3 +154,9 @@ body.news .skip { background: #d7141a; }
 }
 .feed-pin-yt .pin-visual { background: radial-gradient(circle at 30% 30%, #ff3b3b 0, #8a0000 45%, #120404 100%); }
 .feed-pin-yt h3 { font-size: 1.5rem; }
+
+/* Tarjeta con foto de fondo (lista de YouTube: imagen de filosofía) */
+.pin-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.pin-photo .pin-play { position: relative; z-index: 1; }
+.pin-photo { place-items: end; padding: 14px; }
+.pin-photo .pin-play { width: 56px; height: 56px; font-size: 1.3rem; }
