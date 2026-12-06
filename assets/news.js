@@ -16,7 +16,7 @@
   ];
   var PER_SITE = 3, MAX_FEED = 9, MAX_TICKER = 8;
   var API = 'https://public-api.wordpress.com/rest/v1.1/sites/';
-  var FIELDS = 'title,URL,date,excerpt,featured_image';
+  var FIELDS = 'title,URL,date,excerpt,featured_image,content';
 
   function text(html) {
     var d = document.createElement('div');
@@ -29,6 +29,11 @@
     if (cls) e.className = cls;
     if (txt) e.textContent = txt;
     return e;
+  }
+  function firstImage(p) {
+    if (p.featured_image) return p.featured_image;
+    var m = /<img[^>]+src="(https:\/\/[^"]+)"/i.exec(p.content || '');
+    return m ? m[1].replace(/&amp;/g, '&') : null;
   }
   function safeUrl(u) { return /^https:\/\//.test(u || '') ? u : null; }
   function photon(u) {
@@ -59,7 +64,7 @@
     posts.slice(0, MAX_FEED).forEach(function (p) {
       var a = el('a', 'post');
       a.href = p.URL; a.target = '_blank'; a.rel = 'noopener';
-      var img = photon(p.featured_image);
+      var img = photon(firstImage(p));
       if (img) {
         var i = el('img', 'post-img'); i.src = img; i.alt = ''; i.loading = 'lazy';
         i.onerror = function () { i.replaceWith(el('div', 'post-img')); };
