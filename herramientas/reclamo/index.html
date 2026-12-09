@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arma tu reclamo ante una entidad pública · HUGOSPERU</title>
-<meta name="description" content="Herramienta gratuita para redactar paso a paso un reclamo ante una entidad pública del Perú por mala atención o mal servicio, según el D.S. 007-2020-PCM, con molde en blanco y descarga en Word.">
+<title>Arma tu reclamo · Entidad pública o empresa · HUGOSPERU</title>
+<meta name="description" content="Herramienta gratuita para redactar paso a paso un reclamo ante una entidad pública o una empresa privada del Perú (serenazgo, alumbrado, semáforos, pistas y veredas, mala atención, cobros indebidos), con molde en blanco y descarga en Word.">
 <meta name="theme-color" content="#0f2137">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/styles.css?v=20261206">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PE">
-<meta property="og:title" content="Arma tu reclamo ante una entidad pública · HUGOSPERU">
-<meta property="og:description" content="Herramienta gratuita para redactar paso a paso un reclamo ante una entidad pública del Perú por mala atención o mal servicio, según el D.S. 007-2020-PCM, con molde en blanco y descarga en Word.">
+<meta property="og:title" content="Arma tu reclamo · Entidad pública o empresa · HUGOSPERU">
+<meta property="og:description" content="Herramienta gratuita para redactar paso a paso un reclamo ante una entidad pública o una empresa privada del Perú (serenazgo, alumbrado, semáforos, pistas y veredas, mala atención, cobros indebidos), con molde en blanco y descarga en Word.">
 <meta property="og:url" content="https://hugosperu.com/herramientas/reclamo/">
 <link rel="canonical" href="https://hugosperu.com/herramientas/reclamo/">
 <meta property="og:image" content="https://hugosperu.com/assets/og-image.png">
@@ -20,11 +20,11 @@
 <meta property="og:image:alt" content="HUGOSPERU · Portafolio del Derecho">
 <meta property="og:site_name" content="HUGOSPERU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Arma tu reclamo ante una entidad pública · HUGOSPERU">
-<meta name="twitter:description" content="Herramienta gratuita para redactar paso a paso un reclamo ante una entidad pública del Perú por mala atención o mal servicio, según el D.S. 007-2020-PCM, con molde en blanco y descarga en Word.">
+<meta name="twitter:title" content="Arma tu reclamo · Entidad pública o empresa · HUGOSPERU">
+<meta name="twitter:description" content="Herramienta gratuita para redactar paso a paso un reclamo ante una entidad pública o una empresa privada del Perú (serenazgo, alumbrado, semáforos, pistas y veredas, mala atención, cobros indebidos), con molde en blanco y descarga en Word.">
 <meta name="twitter:image" content="https://hugosperu.com/assets/og-image.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://hugosperu.com/herramientas/reclamo/","url":"https://hugosperu.com/herramientas/reclamo/","name":"Arma tu reclamo ante una entidad pública · HUGOSPERU","description":"Herramienta gratuita para redactar paso a paso un reclamo ante una entidad pública del Perú por mala atención o mal servicio, según el D.S. 007-2020-PCM, con molde en blanco y descarga en Word.","inLanguage":"es-PE","isPartOf":{"@id":"https://hugosperu.com/#web"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://hugosperu.com/herramientas/reclamo/","url":"https://hugosperu.com/herramientas/reclamo/","name":"Arma tu reclamo · Entidad pública o empresa · HUGOSPERU","description":"Herramienta gratuita para redactar paso a paso un reclamo ante una entidad pública o una empresa privada del Perú (serenazgo, alumbrado, semáforos, pistas y veredas, mala atención, cobros indebidos), con molde en blanco y descarga en Word.","inLanguage":"es-PE","isPartOf":{"@id":"https://hugosperu.com/#web"}}</script>
 <style>
 .tool{--bg:#fff;--ink:var(--ink,#1b2530);--mut:#5a6672;--line:#e2dbcf;--red:#7d5f1c;--blue:#0f2137;--tint:#f2ede4;--paper:#fff;--blank:#f6eedb;font-family:var(--sans);font-size:16px;line-height:1.55}
 .tool *{box-sizing:border-box;min-width:0}
@@ -35,6 +35,18 @@
 .tool button.pri{background:#0f2137;border-color:#0f2137;color:#fff}
 .tool .seg button[aria-pressed=true]{background:#0f2137;color:#fff}
 .req-wrap{padding:22px 0 0}
+.tool[data-t=e] .onlyP{display:none!important}
+.tool:not([data-t=e]) .onlyE{display:none!important}
+.after[data-t=e] .onlyP{display:none!important}
+.after:not([data-t=e]) .onlyE{display:none!important}
+.tipo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.tipo label{display:flex!important;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:600}
+.tipo label>span{flex:1 1 auto;min-width:0}
+.tipo label small{display:block;font-weight:400;color:var(--mut);font-size:13.5px}
+.tool .tipo input{width:20px;height:20px;padding:0;margin-top:2px;flex:none;accent-color:var(--blue)}
+.tipo label:has(input:checked){border-color:var(--blue);background:var(--tint)}
+.tool select#ejSel{width:auto;min-height:44px;font-weight:600}
+@media(max-width:600px){.tipo{grid-template-columns:minmax(0,1fr)}}
 
 
 .req{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
@@ -123,30 +135,39 @@
       <nav class="crumbs" aria-label="Ubicación">
         <a href="/">Inicio</a><span>/</span><a href="/materias/">Materias</a><span>/</span>Arma tu reclamo
       </nav>
-      <h1>Arma tu reclamo ante una entidad pública</h1>
-      <p class="lead">¿Te atendieron mal, te negaron un servicio o te hicieron esperar sin razón? El reclamo es tu forma de decirlo y exigir que se corrija. Llena cada paso y mira cómo tu escrito se arma solo, según el D.S. 007-2020-PCM y el TUO de la Ley 27444.</p>
+      <h1>Arma tu reclamo</h1>
+      <p class="lead">¿Falta serenazgo en tu zona, el alumbrado no funciona, la pista está destrozada o una empresa te atendió mal? El reclamo es tu forma de decirlo y exigir que se corrija. Sirve ante una entidad pública o una empresa privada. Llena cada paso y mira cómo tu escrito se arma solo.</p>
     </div>
   </section>
 
-  <div class="tool">
+  <div class="tool" id="tool">
   <div class="wrap req-wrap">
   <ul class="req" id="req" aria-label="Requisitos del reclamo"></ul>
   </div>
   <div class="main">
   <form id="f" autocomplete="on">
+    <fieldset id="s0">
+      <legend><em>0</em> ¿Contra quién reclamas?</legend>
+      <div class="tipo" role="radiogroup" aria-label="Tipo de reclamo">
+        <label for="tipoP"><input type="radio" name="tipo" id="tipoP" checked><span>Entidad pública<small>Municipalidad, ministerio, hospital, colegio, gobierno regional. Por ejemplo: serenazgo, alumbrado, semáforos, pistas y veredas.</small></span></label>
+        <label for="tipoE"><input type="radio" name="tipo" id="tipoE"><span>Empresa privada<small>Tienda, banco, clínica, colegio particular, empresa de servicios. Por ejemplo: cobro indebido o producto defectuoso.</small></span></label>
+      </div>
+      <p class="why"><span class="onlyP">Ante una entidad pública rige el <b>D.S. 007-2020-PCM</b>: la entidad debe responderte en un máximo de 30 días hábiles.</span><span class="onlyE">Ante una empresa rige el <b>Código de Protección y Defensa del Consumidor (Ley 29571)</b>: la empresa debe responderte en un plazo improrrogable de 15 días hábiles.</span></p>
+    </fieldset>
+
     <fieldset id="s1">
       <legend><em>1</em> ¿A quién te diriges?</legend>
-      <p class="why">El reclamo se presenta ante la <b>entidad que te atendió</b> o que debía darte el bien o servicio. Cada entidad tiene un responsable del Libro de Reclamaciones; puedes dirigirlo a esa persona o al titular de la entidad. <b class="law">D.S. 007-2020-PCM</b></p>
-      <label for="entidad">Entidad <span class="h">Nombre completo, como aparece en sus documentos</span><input id="entidad" placeholder="Municipalidad Distrital de ..."></label>
-      <label for="autoridad">Cargo de la autoridad <span class="h">Si no lo sabes, escribe: Responsable del Libro de Reclamaciones</span><input id="autoridad" placeholder="Responsable del Libro de Reclamaciones"></label>
+      <p class="why"><span class="onlyP">El reclamo se presenta ante la <b>entidad responsable</b> del servicio: la que te atendió o la que debía darte el bien o servicio (por ejemplo, la municipalidad por el serenazgo o el alumbrado de tu calle). Puedes dirigirlo al responsable del Libro de Reclamaciones o al titular de la entidad. <b class="law">D.S. 007-2020-PCM</b></span><span class="onlyE">El reclamo se presenta ante la <b>empresa que te vendió o te prestó el servicio</b>. Toda empresa con local abierto al público debe tener un Libro de Reclamaciones, físico o virtual. <b class="law">Ley 29571, art. 150</b></span></p>
+      <label for="entidad"><span class="onlyP">Entidad</span><span class="onlyE">Empresa</span> <span class="h"><span class="onlyP">Nombre completo, como aparece en sus documentos</span><span class="onlyE">Razón social o nombre comercial, y su RUC si lo tienes</span></span><input id="entidad" placeholder="Municipalidad Distrital de ..."></label>
+      <label for="autoridad"><span class="onlyP">Cargo de la autoridad</span><span class="onlyE">Dirigido a</span> <span class="h">Si no lo sabes, escribe: Responsable del Libro de Reclamaciones</span><input id="autoridad" placeholder="Responsable del Libro de Reclamaciones"></label>
       <label for="expediente">N.° de expediente o de ticket <span class="h">Solo si tu reclamo tiene que ver con un trámite que ya iniciaste</span><input id="expediente"></label>
-      <p class="why" style="margin-top:2px">El reclamo <b>no reemplaza</b> a tu trámite ni es un recurso: es un aviso formal de que la atención fue deficiente, para que la entidad la corrija.</p>
+      <p class="why" style="margin-top:2px"><span class="onlyP">El reclamo <b>no reemplaza</b> a tu trámite ni es un recurso: es un aviso formal de que el servicio o la atención fue deficiente, para que la entidad lo corrija.</span><span class="onlyE">Si la empresa no te responde o la respuesta no te satisface, después podrás acudir a Indecopi. El reclamo previo te sirve de prueba.</span></p>
     </fieldset>
 
     <fieldset id="s2">
       <legend><em>2</em> Motivo y sumilla</legend>
       <p class="why">La sumilla resume tu reclamo y va arriba a la derecha, desde la mitad de la hoja. Escribe en pocas palabras <b>qué salió mal</b>: el motivo. Con él se arma la sumilla sola.</p>
-      <label for="motivo">Motivo del reclamo<input id="motivo" placeholder="maltrato en la atención de la ventanilla de licencias"></label>
+      <label for="motivo">Motivo del reclamo<input id="motivo" placeholder="falta de patrullaje de serenazgo e inseguridad en mi zona"></label>
       <label for="sumilla">Sumilla <span class="h">Opcional: si la dejas vacía dirá "Reclamo por" y tu motivo</span><input id="sumilla"></label>
     </fieldset>
 
@@ -175,19 +196,19 @@
 
     <fieldset id="s5">
       <legend><em>4</em> ¿Qué pasó?</legend>
-      <p class="why">El reclamo debe tener información <b>clara y suficiente</b> sobre lo ocurrido: cuándo, dónde y quién te atendió. Si falta algo, la entidad te da un único plazo de 2 días hábiles para completarlo. <b class="law">D.S. 007-2020-PCM, arts. 15.4 y 16.1</b></p>
+      <p class="why">Cuenta lo ocurrido con información <b>clara y suficiente</b>: cuándo, dónde y, si aplica, quién te atendió. Si es un problema que continúa (un semáforo malogrado, una pista con huecos), indica desde cuándo. <span class="onlyP">Si falta algo, la entidad te da un único plazo de 2 días hábiles para completarlo. <b class="law">D.S. 007-2020-PCM, arts. 15.4 y 16.1</b></span><span class="onlyE">Incluye montos, números de boleta o de contrato si los tienes.</span></p>
       <div class="two">
-        <label for="fechaAt">Fecha de la atención<input id="fechaAt" type="date"></label>
-        <label for="sede">Oficina o sede<input id="sede" placeholder="Ventanilla de licencias, sede central"></label>
+        <label for="fechaAt">Fecha (o desde cuándo)<input id="fechaAt" type="date"></label>
+        <label for="sede">Lugar <span class="h">Dirección, oficina, tienda o local</span><input id="sede" placeholder="cuadras 10 a 14 de la Av. Las Flores"></label>
       </div>
-      <label for="servidor">¿Quién te atendió? <span class="h">Opcional: nombre o cargo, si lo sabes</span><input id="servidor"></label>
+      <label for="servidor">¿Quién te atendió? <span class="h">Opcional: solo si hubo una atención personal</span><input id="servidor"></label>
       <label for="hechos">Lo que pasó <span class="h">Un hecho por línea; el escrito los numera solo</span><textarea id="hechos" rows="5"></textarea></label>
     </fieldset>
 
     <fieldset id="s4">
       <legend><em>5</em> Qué pides que hagan</legend>
-      <p class="why">Di qué medida esperas: que te atiendan, que corrijan el error, que se revise la conducta del servidor, que mejoren el servicio. Sé concreto. <b class="law">TUO Ley 27444, art. 124.2</b></p>
-      <label for="pedido">Solicito que...<textarea id="pedido" placeholder="se me atienda el trámite pendiente y se adopten medidas para que la situación no se repita"></textarea></label>
+      <p class="why">Di qué medida esperas, en forma concreta: <span class="onlyP">que reparen la farola o el semáforo, que programen patrullaje, que arreglen la pista, que te atiendan, que se revise la conducta del servidor.</span><span class="onlyE">que te devuelvan el dinero, que cambien o reparen el producto, que corrijan el cobro, que cumplan lo ofrecido.</span></p>
+      <label for="pedido">Solicito que...<textarea id="pedido" placeholder="se programe patrullaje permanente de serenazgo en la zona"></textarea></label>
     </fieldset>
 
     <fieldset id="s6">
@@ -199,7 +220,7 @@
 
     <fieldset id="s7">
       <legend><em>7</em> Anexos</legend>
-      <p class="why">Adjunta lo que tengas: fotos, tickets de atención, capturas, cargos de trámites anteriores. <b>No pueden rechazar tu reclamo por falta de documentos.</b> Una línea por anexo. <b class="law">D.S. 007-2020-PCM, art. 15.5</b></p>
+      <p class="why">Adjunta lo que tengas: fotos, videos, boletas, tickets, capturas, cargos de reclamos anteriores. <span class="onlyP"><b>No pueden rechazar tu reclamo por falta de documentos.</b> <b class="law">D.S. 007-2020-PCM, art. 15.5</b></span><span class="onlyE">Guarda siempre una copia.</span> Una línea por anexo.</p>
       <label for="anexos">Documentos que adjunto<textarea id="anexos" rows="3"></textarea></label>
     </fieldset>
 
@@ -218,7 +239,7 @@
       <div class="seg" role="group" aria-label="Modo"><button type="button" id="mDatos" aria-pressed="true">Con mis datos</button><button type="button" id="mMolde" aria-pressed="false">Molde en blanco</button></div>
       <button type="button" class="pri" id="bCopy">Copiar texto</button>
       <button type="button" id="bWord">Descargar Word</button>
-      <button type="button" id="bEj">Ver ejemplo</button>
+      <select id="ejSel" aria-label="Ver un ejemplo"><option value="">Ver ejemplo…</option><option value="serenazgo">Serenazgo e inseguridad</option><option value="farolas">Farolas apagadas</option><option value="semaforo">Semáforo malogrado</option><option value="pistas">Pistas y veredas</option><option value="ventanilla">Mala atención en ventanilla</option><option value="empresa">Empresa: cobro indebido</option></select>
       <button type="button" id="bReset">Borrar</button>
     </div>
     <article class="paper" id="paper"></article>
@@ -226,47 +247,64 @@
   </aside>
 </div>
 
-<section class="after">
+<section class="after" id="after">
   <div class="in">
     <div>
       <h2>Antes de presentarlo</h2>
       <ul>
-        <li>Puedes presentarlo en el <b>Libro de Reclamaciones</b> de la entidad (físico o virtual en gob.pe) o como escrito en mesa de partes. Este molde sirve para ambos.</li>
+        <li><span class="onlyP">Puedes presentarlo en el <b>Libro de Reclamaciones</b> de la entidad (físico o virtual en gob.pe) o como escrito en mesa de partes. Este molde sirve para ambos.</span><span class="onlyE">Puedes presentarlo en el <b>Libro de Reclamaciones</b> de la empresa (físico o virtual) o como carta con cargo. Este molde sirve para ambos.</span></li>
         <li>El reclamo es <b>gratuito</b>.</li>
-        <li>Si tu problema es un trámite tuyo paralizado o mal tramitado, lo que corresponde es una <b>queja</b>; si te notificaron una decisión que te perjudica, un <b>recurso</b>.</li>
+        <li><span class="onlyP">Si tu problema es un trámite tuyo paralizado o mal tramitado, lo que corresponde es una <b>queja</b>; si te notificaron una decisión que te perjudica, un <b>recurso</b>.</span><span class="onlyE">En luz, agua, telefonía o internet, el reclamo sigue además las reglas del organismo regulador de ese servicio. En bancos y seguros, el plazo de respuesta es de 30 días calendario.</span></li>
       </ul>
     </div>
     <div>
       <h2>Al presentarlo</h2>
       <ul>
         <li>Pide tu <b>cargo</b> o el código de la hoja de reclamación. Es tu prueba.</li>
-        <li>Si falta información, te darán un único plazo de 2 días hábiles para completarla; si no lo haces, se archiva (art. 16.1).</li>
+        <li><span class="onlyP">Si falta información, te darán un único plazo de 2 días hábiles para completarla; si no lo haces, se archiva (art. 16.1).</span><span class="onlyE">Si usas el Libro de Reclamaciones, la empresa debe entregarte una copia de la hoja en ese momento, o enviártela por correo si es virtual.</span></li>
       </ul>
     </div>
     <div>
       <h2>Después</h2>
-      <ul>
-        <li>La entidad debe responderte en un máximo de <b>30 días hábiles</b>, contados desde el día siguiente del registro (art. 14).</li>
+      <ul class="onlyP">
+        <li>La entidad debe responderte en un máximo de <b>30 días hábiles</b>, contados desde el día siguiente del registro (D.S. 007-2020-PCM, art. 14).</li>
         <li>La respuesta dice si tu reclamo es aceptado o denegado, y con ella termina el proceso (arts. 16.2 y 17.1).</li>
         <li>Si no cumplen el plazo, puedes informarlo al Órgano de Control Institucional de la entidad, que verifica el cumplimiento (art. 20).</li>
+      </ul>
+      <ul class="onlyE">
+        <li>La empresa debe responderte en un plazo improrrogable de <b>15 días hábiles</b> (Ley 31435, que modificó el Código).</li>
+        <li>Si no responde o la respuesta no te satisface, puedes acudir a <b>Indecopi</b> con tu reclamo y su cargo.</li>
       </ul>
     </div>
   </div>
 </section>
-<div class="wrap"><p class="fine">Guía orientativa basada en el D.S. 007-2020-PCM y el TUO de la Ley 27444 (D.S. 004-2019-JUS). No reemplaza la asesoría de un abogado en casos complejos. Tus datos se quedan en este navegador y no se envían a ningún lugar.</p></div>
+<div class="wrap"><p class="fine">Guía orientativa basada en el D.S. 007-2020-PCM, el TUO de la Ley 27444 (D.S. 004-2019-JUS) y el Código de Protección y Defensa del Consumidor (Ley 29571). No reemplaza la asesoría de un abogado en casos complejos. Tus datos se quedan en este navegador y no se envían a ningún lugar.</p></div>
 
 
   </div>
 <script>
 {
 const NORMAS=[
- {id:"n1",t:"Artículo 2, inciso 20 de la Constitución Política del Perú, que reconoce el derecho a formular peticiones por escrito ante la autoridad competente, la que está obligada a dar respuesta en el plazo legal.",on:true},
- {id:"n2",t:"Decreto Supremo N.° 007-2020-PCM, que establece disposiciones para la gestión de reclamos en las entidades de la Administración Pública, en particular su artículo 4 (el reclamo como mecanismo de participación ciudadana) y su artículo 14 (plazo máximo de atención de treinta días hábiles).",on:true},
- {id:"n3",t:"Artículo IV del Título Preliminar del TUO de la Ley 27444, que recoge los principios del procedimiento administrativo, entre ellos los de celeridad y eficacia.",on:true},
- {id:"n4",t:"Artículo 15.5 del Decreto Supremo N.° 007-2020-PCM: el reclamo no puede ser rechazado por falta de documentos de sustento.",on:false}
-]
-const F=["autoridad","entidad","expediente","sumilla","nombre","doctipo","docnum","domicilio","otroDom","domNotif","correo","telefono","autoriza","repre","repDe","repCalidad","motivo","fechaAt","sede","servidor","pedido","hechos","otrasNormas","anexos","lugar","fecha",...NORMAS.map(n=>n.id)];
-const EJ={autoridad:"Responsable del Libro de Reclamaciones",entidad:"Municipalidad Distrital de San Juan de Lurigancho",motivo:"maltrato y negativa de atención en la ventanilla de licencias de funcionamiento",nombre:"Jorge Luis Mendoza Ccori",doctipo:"DNI",docnum:"41236587",domicilio:"Av. Próceres de la Independencia 1820, distrito de San Juan de Lurigancho, provincia y departamento de Lima",correo:"jorge.mendoza@correo.pe",telefono:"955 321 478",autoriza:true,fechaAt:"2026-12-02",sede:"ventanilla de licencias de funcionamiento, sede central",servidor:"el servidor a cargo de la ventanilla 3",hechos:"Acudí a las 9:00 a.m. con ticket N.° 045 para presentar mi solicitud de licencia de funcionamiento con todos los requisitos del TUPA.\nDespués de esperar más de dos horas, el servidor se negó a recibir mi expediente sin dar motivo y me pidió volver otro día.\nAnte mi pedido de explicación, me respondió de forma alterada y descortés frente a otras personas.",pedido:"se reciba y tramite mi solicitud de licencia de funcionamiento, se revise la conducta del servidor que me atendió y se adopten medidas para que esta situación no se repita",anexos:"Copia simple de mi DNI\nTicket de atención N.° 045 del 2 de diciembre de 2026\nCopia de la solicitud de licencia que no fue recibida",lugar:"Lima"}
+ {id:"n1",g:"p",t:"Artículo 2, inciso 20 de la Constitución Política del Perú, que reconoce el derecho a formular peticiones por escrito ante la autoridad competente, la que está obligada a dar respuesta en el plazo legal.",on:true},
+ {id:"n2",g:"p",t:"Decreto Supremo N.° 007-2020-PCM, que establece disposiciones para la gestión de reclamos en las entidades de la Administración Pública, en particular su artículo 4 (el reclamo como mecanismo de participación ciudadana) y su artículo 14 (plazo máximo de atención de treinta días hábiles).",on:true},
+ {id:"n3",g:"p",t:"Artículo IV del Título Preliminar del TUO de la Ley 27444, que recoge los principios del procedimiento administrativo, entre ellos los de celeridad y eficacia.",on:true},
+ {id:"n4",g:"p",t:"Artículo 15.5 del Decreto Supremo N.° 007-2020-PCM: el reclamo no puede ser rechazado por falta de documentos de sustento.",on:false},
+ {id:"m1",g:"e",t:"Artículo 65 de la Constitución Política del Perú, por el cual el Estado defiende el interés de los consumidores y usuarios.",on:true},
+ {id:"m2",g:"e",t:"Ley N.° 29571, Código de Protección y Defensa del Consumidor, en particular su artículo 150 sobre el Libro de Reclamaciones.",on:true},
+ {id:"m3",g:"e",t:"Ley N.° 31435, que modificó el Código y fijó en quince (15) días hábiles improrrogables el plazo para responder los reclamos.",on:true},
+ {id:"m4",g:"e",t:"Reglamento del Libro de Reclamaciones, aprobado por Decreto Supremo N.° 011-2011-PCM, y sus modificatorias.",on:false}
+];
+const F=["tipoP","tipoE","autoridad","entidad","expediente","sumilla","nombre","doctipo","docnum","domicilio","otroDom","domNotif","correo","telefono","autoriza","repre","repDe","repCalidad","motivo","fechaAt","sede","servidor","pedido","hechos","otrasNormas","anexos","lugar","fecha",...NORMAS.map(n=>n.id)];
+const BASE={nombre:"Jorge Luis Mendoza Ccori",doctipo:"DNI",docnum:"41236587",domicilio:"Av. Las Flores 1420, Urb. Los Pinos, distrito de San Juan de Lurigancho, provincia y departamento de Lima",correo:"jorge.mendoza@correo.pe",telefono:"955 321 478",autoriza:true,lugar:"Lima"};
+const MUNI={tipoP:true,autoridad:"Alcalde",entidad:"Municipalidad Distrital de San Juan de Lurigancho"};
+const EJS={
+ serenazgo:{...MUNI,motivo:"falta de patrullaje de serenazgo e inseguridad en la zona",fechaAt:"2026-10-01",sede:"las cuadras 10 a 14 de la Av. Las Flores, Urb. Los Pinos",hechos:"Desde octubre de 2026 no se observa patrullaje de serenazgo en la zona, ni de día ni de noche.\nEn ese periodo se han producido al menos cuatro robos al paso a vecinos, dos de ellos con violencia.\nLos vecinos llamamos a la central de serenazgo el 15 y el 28 de noviembre de 2026, pero ninguna unidad acudió.",pedido:"se programe patrullaje permanente de serenazgo en la zona, se instale una cámara de videovigilancia en la esquina de la Av. Las Flores con el Jr. Los Cedros y se me informe de las medidas adoptadas",anexos:"Copia simple de mi DNI\nRelación de llamadas a la central de serenazgo\nCopia de denuncias policiales de los vecinos\nLista de firmas de vecinos"},
+ farolas:{...MUNI,motivo:"farolas de alumbrado público apagadas",fechaAt:"2026-11-05",sede:"el Parque Los Pinos y el pasaje Las Gardenias, Urb. Los Pinos",hechos:"Desde el 5 de noviembre de 2026, seis farolas del parque y del pasaje están apagadas.\nLa zona queda a oscuras desde las 6:30 p.m., lo que facilita robos y pone en riesgo a quienes transitan de noche.\nEl problema fue comunicado por teléfono a la municipalidad el 12 de noviembre de 2026, sin solución.",pedido:"se reparen las farolas apagadas o se gestione su reparación inmediata ante la empresa concesionaria",anexos:"Copia simple de mi DNI\nFotografías nocturnas del parque y del pasaje"},
+ semaforo:{...MUNI,motivo:"semáforo malogrado en una intersección de alto tránsito",fechaAt:"2026-11-20",sede:"la intersección de la Av. Las Flores con la Av. Próceres",hechos:"Desde el 20 de noviembre de 2026 el semáforo de la intersección funciona solo en luz ámbar intermitente.\nEn horas punta se forman congestiones y los peatones, entre ellos escolares, cruzan en riesgo.\nEl 25 de noviembre de 2026 se produjo un choque entre dos vehículos en ese cruce.",pedido:"se repare de inmediato el semáforo y, mientras tanto, se disponga personal que ordene el tránsito en horas punta",anexos:"Copia simple de mi DNI\nVideo y fotografías del semáforo\nNota periodística del choque del 25 de noviembre"},
+ pistas:{...MUNI,motivo:"pista y veredas en mal estado",fechaAt:"2026-08-01",sede:"la cuadra 3 del Jr. Los Cedros, Urb. Los Pinos",hechos:"Desde agosto de 2026 la pista presenta huecos de hasta 40 centímetros de profundidad.\nLas veredas están rotas y levantadas, lo que obliga a los peatones a caminar por la pista.\nUna vecina adulta mayor se cayó el 30 de octubre de 2026 por el mal estado de la vereda.",pedido:"se programe la reparación de la pista y de las veredas de la cuadra 3 del Jr. Los Cedros y se me informe el plazo de ejecución",anexos:"Copia simple de mi DNI\nFotografías de la pista y de las veredas\nCertificado médico de la vecina afectada"},
+ ventanilla:{...MUNI,autoridad:"Responsable del Libro de Reclamaciones",motivo:"maltrato y negativa de atención en la ventanilla de licencias de funcionamiento",fechaAt:"2026-12-02",sede:"la ventanilla de licencias de funcionamiento, sede central",servidor:"el servidor a cargo de la ventanilla 3",hechos:"Acudí a las 9:00 a.m. con ticket N.° 045 para presentar mi solicitud de licencia de funcionamiento con todos los requisitos del TUPA.\nDespués de esperar más de dos horas, el servidor se negó a recibir mi expediente sin dar motivo y me pidió volver otro día.\nAnte mi pedido de explicación, me respondió de forma alterada y descortés frente a otras personas.",pedido:"se reciba y tramite mi solicitud de licencia de funcionamiento, se revise la conducta del servidor que me atendió y se adopten medidas para que esta situación no se repita",anexos:"Copia simple de mi DNI\nTicket de atención N.° 045 del 2 de diciembre de 2026\nCopia de la solicitud de licencia que no fue recibida"},
+ empresa:{tipoE:true,autoridad:"Responsable del Libro de Reclamaciones",entidad:"Gimnasio Fuerza Total S.A.C.",motivo:"cobro indebido de una mensualidad después de la baja de mi membresía",fechaAt:"2026-11-30",sede:"el local de la Av. Próceres 2100, San Juan de Lurigancho",hechos:"El 31 de octubre de 2026 solicité por escrito la baja de mi membresía, con cargo de recepción.\nPese a ello, el 30 de noviembre de 2026 se cargó a mi tarjeta la suma de S/ 129.00 por la mensualidad de diciembre.\nAl pedir la devolución en el local, me indicaron que no era posible.",pedido:"se me devuelva la suma de S/ 129.00 cobrada indebidamente y se confirme por escrito la baja de mi membresía",anexos:"Copia simple de mi DNI\nCargo de la solicitud de baja del 31 de octubre de 2026\nEstado de cuenta de la tarjeta con el cargo"}
+};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
@@ -274,11 +312,12 @@ const hoy=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()
 const fechaLarga=v=>{if(!v)return"";const[y,m,d]=v.split("-").map(Number);return d+" de "+MES[m-1]+" de "+y};
 let molde=false;
 
-$("normas").innerHTML=NORMAS.map(n=>`<label class="chk"><input type="checkbox" id="${n.id}"${n.on?" checked":""}> ${esc(n.t)}</label>`).join("");
+$("normas").innerHTML=NORMAS.map(n=>`<label class="chk ${n.g==="p"?"onlyP":"onlyE"}"><input type="checkbox" id="${n.id}"${n.on?" checked":""}> ${esc(n.t)}</label>`).join("");
+const emp=()=>$("tipoE").checked;
 $("fecha").value=hoy();
 
-const val=id=>{const e=$(id);return e.type==="checkbox"?e.checked:e.value.trim()};
-const get=id=>molde?(($(id).type==="checkbox")?val(id):""):val(id);
+const val=id=>{const e=$(id);return (e.type==="checkbox"||e.type==="radio")?e.checked:e.value.trim()};
+const get=id=>molde?(($(id).type==="checkbox"||$(id).type==="radio")?val(id):""):val(id);
 const lines=id=>get(id).split("\n").map(s=>s.trim()).filter(Boolean);
 
 /* Builds the escrito as parts: text strings and blanks {b:"label"} */
@@ -301,22 +340,21 @@ function build(){
   para(...g);
   head("I. RECLAMO");
   const mo=V("motivo","motivo del reclamo"),ped=V("pedido","lo que pides que hagan");
-  para("Al amparo del Decreto Supremo N.° 007-2020-PCM, presento RECLAMO por ",mo,", y solicito que ",ped,ped.b?".":(/[.]$/.test(ped)?"":"."));
+  para(emp()?"Al amparo del Código de Protección y Defensa del Consumidor, Ley N.° 29571, presento RECLAMO por ":"Al amparo del Decreto Supremo N.° 007-2020-PCM, presento RECLAMO por ",mo,", y solicito que ",ped,ped.b?".":(/[.]$/.test(ped)?"":"."));
   head("II. HECHOS QUE MOTIVAN EL RECLAMO");
   const fa=molde?"":fechaLarga(val("fechaAt"));
-  const intro=["Con fecha ",fa||B("fecha de la atención"),", acudí a ",V("sede","oficina o sede")];
-  if(molde)intro.push(", donde fui atendido(a) por ",B("nombre o cargo del servidor"));
-  else if(val("servidor"))intro.push(", donde fui atendido(a) por "+val("servidor"));
+  const intro=["Con fecha ",fa||B("fecha o desde cuándo"),", en ",V("sede","lugar")];
+  if(!molde&&val("servidor"))intro.push(", donde fui atendido(a) por "+val("servidor"));
   intro.push(", y ocurrió lo siguiente:");
   para(...intro);
   const h=lines("hechos");P.push({ol:h.length?h:[B("primer hecho"),B("segundo hecho")]});
   head("III. FUNDAMENTOS DE DERECHO");
-  const n=NORMAS.filter(x=>$(x.id).checked).map(x=>x.t).concat(lines("otrasNormas"));
+  const n=NORMAS.filter(x=>x.g===(emp()?"e":"p")&&$(x.id).checked).map(x=>x.t).concat(lines("otrasNormas"));
   P.push({ul:n.length?n:[B("norma que respalda tu pedido")]});
   head("IV. ANEXOS");
   const a=lines("anexos");P.push({ol:a.length?a:[B("copia de DNI"),B("otro documento")],ax:true});
   P.push({p:["POR TANTO:"]});
-  para("A usted, señor(a) ",get("autoridad")||B("autoridad"),", solicito se registre y atienda el presente reclamo dentro del plazo de treinta (30) días hábiles previsto en el artículo 14 del Decreto Supremo N.° 007-2020-PCM, notificándome la respuesta.");
+  para("A usted, señor(a) ",get("autoridad")||B("autoridad"),emp()?", solicito se registre y atienda el presente reclamo dentro del plazo improrrogable de quince (15) días hábiles previsto en el Código de Protección y Defensa del Consumidor, notificándome la respuesta.":", solicito se registre y atienda el presente reclamo dentro del plazo de treinta (30) días hábiles previsto en el artículo 14 del Decreto Supremo N.° 007-2020-PCM, notificándome la respuesta.");
   const fl=molde?"":fechaLarga(val("fecha"));
   P.push({r:[V("lugar","ciudad"),", ",fl||B("fecha")]});
   P.push({sig:[get("nombre")||B("nombres y apellidos"),(molde?"DNI":val("doctipo"))+" N.° ",get("docnum")||B("número")]});
@@ -346,25 +384,26 @@ function txt(P){return P.map(o=>{
   return toTXT(o.p)+"\n";}).join("\n")}
 
 const REQ=[
- {k:"entidad",t:"Entidad",ok:()=>val("entidad")},
- {k:"art. 15.4",t:"Tus datos",ok:()=>val("nombre")&&val("docnum")&&val("domicilio")},
- {k:"art. 15.4",t:"Cuándo y dónde",ok:()=>val("fechaAt")&&val("sede")},
- {k:"art. 15.4",t:"Qué pasó",ok:()=>val("hechos")},
+ {k:"",t:"A quién reclamas",ok:()=>val("entidad")},
+ {k:"",t:"Tus datos",ok:()=>val("nombre")&&val("docnum")&&val("domicilio")},
+ {k:"",t:"Cuándo y dónde",ok:()=>val("fechaAt")&&val("sede")},
+ {k:"",t:"Qué pasó",ok:()=>val("hechos")},
  {k:"pedido",t:"Qué pides",ok:()=>val("pedido")},
- {k:"art. 15.5",t:"Pruebas",ok:()=>val("anexos"),opt:true},
+ {k:"",t:"Pruebas",ok:()=>val("anexos"),opt:true},
  {k:"firma",t:"Firma",ok:()=>false,hand:true}
-]
+];
 function renderReq(){
-  $("req").innerHTML=REQ.map(r=>{const ok=!!r.ok();return`<li class="${ok?"ok":""}${r.opt||r.hand?" opt":""}"><i aria-hidden="true">${ok?"✓":""}</i>${esc(r.t)} <small>${r.k==="entidad"||r.k==="pedido"||r.k==="firma"?"":esc(r.k)}${r.hand?"a mano":r.opt&&!ok?", si tienes":""}</small></li>`}).join("");
+  $("req").innerHTML=REQ.map(r=>{const ok=!!r.ok();return`<li class="${ok?"ok":""}${r.opt||r.hand?" opt":""}"><i aria-hidden="true">${ok?"✓":""}</i>${esc(r.t)} <small>${r.hand?"a mano":r.opt&&!ok?"si tienes":""}</small></li>`}).join("");
 }
 function render(){
+  const t=emp()?"e":"p";$("tool").dataset.t=t;$("after").dataset.t=t;
   $("domNotifL").classList.toggle("hide",!val("otroDom"));
   $("repBox").classList.toggle("hide",!val("repre"));
   $("paper").innerHTML=html(build());
   renderReq();
 }
-function save(){try{const o={};F.forEach(id=>{const e=$(id);o[id]=e.type==="checkbox"?e.checked:e.value});localStorage.setItem("rec27444",JSON.stringify(o))}catch(e){}}
-function load(o){F.forEach(id=>{if(!(id in o))return;const e=$(id);if(e.type==="checkbox")e.checked=!!o[id];else e.value=o[id]})}
+function save(){try{const o={};F.forEach(id=>{const e=$(id);o[id]=(e.type==="checkbox"||e.type==="radio")?e.checked:e.value});localStorage.setItem("rec27444",JSON.stringify(o))}catch(e){}}
+function load(o){F.forEach(id=>{if(!(id in o))return;const e=$(id);if((e.type==="checkbox"||e.type==="radio"))e.checked=!!o[id];else e.value=o[id]})}
 try{const s=localStorage.getItem("rec27444");if(s)load(JSON.parse(s))}catch(e){}
 if(!$("fecha").value)$("fecha").value=hoy();
 
@@ -375,9 +414,9 @@ const setMode=m=>{molde=m;$("mMolde").setAttribute("aria-pressed",m);$("mDatos")
 $("mMolde").onclick=()=>setMode(true);
 $("mDatos").onclick=()=>setMode(false);
 const say=t=>{$("msg").textContent=t};
-$("bEj").onclick=()=>{F.forEach(id=>{const e=$(id);if(e.type==="checkbox")e.checked=!!(EJ[id]??NORMAS.find(n=>n.id===id)?.on);else if(id!=="fecha")e.value=EJ[id]||""});molde=false;setMode(false);save();say("Ejemplo cargado con datos ficticios. Cámbialos por los tuyos.")};
+$("ejSel").onchange=()=>{const k=$("ejSel").value;if(!k)return;const EJ={...BASE,...EJS[k]};F.forEach(id=>{const e=$(id);if(e.type==="checkbox")e.checked=!!(EJ[id]??NORMAS.find(n=>n.id===id)?.on);else if(e.type==="radio")e.checked=!!EJ[id];else if(e.tagName==="SELECT")e.value=EJ[id]||"DNI";else if(id!=="fecha")e.value=EJ[id]||""});$("ejSel").value="";setMode(false);save();say("Ejemplo cargado con datos ficticios. Cámbialos por los tuyos.")};
 $("bReset").onclick=()=>{if($("bReset").dataset.sure!=="1"){$("bReset").dataset.sure="1";$("bReset").textContent="¿Seguro? Borrar";setTimeout(()=>{$("bReset").dataset.sure="";$("bReset").textContent="Borrar"},3000);return}
-  F.forEach(id=>{const e=$(id);if(e.type==="checkbox")e.checked=!!NORMAS.find(n=>n.id===id)?.on;else if(e.tagName==="SELECT")e.selectedIndex=0;else e.value=""});$("fecha").value=hoy();$("bReset").dataset.sure="";$("bReset").textContent="Borrar";render();save();say("Formulario vacío.")};
+  F.forEach(id=>{const e=$(id);if((e.type==="checkbox"||e.type==="radio"))e.checked=!!NORMAS.find(n=>n.id===id)?.on;else if(e.tagName==="SELECT")e.selectedIndex=0;else e.value=""});$("tipoP").checked=true;$("fecha").value=hoy();$("bReset").dataset.sure="";$("bReset").textContent="Borrar";render();save();say("Formulario vacío.")};
 $("bCopy").onclick=async()=>{try{await navigator.clipboard.writeText(txt(build()));say("Texto copiado. Pégalo en Word o en un correo.")}catch(e){say("No se pudo copiar automáticamente. Selecciona el texto de la hoja y cópialo.")}};
 let dl=null;
 $("bWord").onclick=async()=>{
