@@ -11,6 +11,11 @@
       "statusCode": 301
     },
     {
+      "route": "/herramientas/solicitud",
+      "redirect": "/herramientas/solicitud/",
+      "statusCode": 301
+    },
+    {
       "route": "/materias",
       "redirect": "/materias/",
       "statusCode": 301
