@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arma tu queja · Defectos de tramitación · HUGOSPERU</title>
+<meta name="description" content="Herramienta gratuita para redactar paso a paso una queja por defectos de tramitación (art. 169 del TUO de la Ley 27444) cuando tu expediente está paralizado, se vencieron los plazos o se omiten trámites, con molde en blanco y descarga en Word.">
+<meta name="theme-color" content="#0f2137">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css?v=20261206">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="Arma tu queja · Defectos de tramitación · HUGOSPERU">
+<meta property="og:description" content="Herramienta gratuita para redactar paso a paso una queja por defectos de tramitación (art. 169 del TUO de la Ley 27444) cuando tu expediente está paralizado, se vencieron los plazos o se omiten trámites, con molde en blanco y descarga en Word.">
+<meta property="og:url" content="https://hugosperu.com/herramientas/queja/">
+<link rel="canonical" href="https://hugosperu.com/herramientas/queja/">
+<meta property="og:image" content="https://hugosperu.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HUGOSPERU · Portafolio del Derecho">
+<meta property="og:site_name" content="HUGOSPERU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arma tu queja · Defectos de tramitación · HUGOSPERU">
+<meta name="twitter:description" content="Herramienta gratuita para redactar paso a paso una queja por defectos de tramitación (art. 169 del TUO de la Ley 27444) cuando tu expediente está paralizado, se vencieron los plazos o se omiten trámites, con molde en blanco y descarga en Word.">
+<meta name="twitter:image" content="https://hugosperu.com/assets/og-image.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://hugosperu.com/herramientas/queja/","url":"https://hugosperu.com/herramientas/queja/","name":"Arma tu queja · Defectos de tramitación · HUGOSPERU","description":"Herramienta gratuita para redactar paso a paso una queja por defectos de tramitación (art. 169 del TUO de la Ley 27444) cuando tu expediente está paralizado, se vencieron los plazos o se omiten trámites, con molde en blanco y descarga en Word.","inLanguage":"es-PE","isPartOf":{"@id":"https://hugosperu.com/#web"}}</script>
+<style>
+.tool{--bg:#fff;--ink:var(--ink,#1b2530);--mut:#5a6672;--line:#e2dbcf;--red:#7d5f1c;--blue:#0f2137;--tint:#f2ede4;--paper:#fff;--blank:#f6eedb;font-family:var(--sans);font-size:16px;line-height:1.55}
+.tool *{box-sizing:border-box;min-width:0}
+.tool .paper{color:#1b2530;font-family:var(--serif)}
+.tool .paper h3{font-family:var(--serif);color:#1b2530}
+.tool legend{font-family:var(--serif);color:var(--blue)}
+.tool button,.tool input,.tool textarea,.tool select{font-family:var(--sans)}
+.tool button.pri{background:#0f2137;border-color:#0f2137;color:#fff}
+.tool .seg button[aria-pressed=true]{background:#0f2137;color:#fff}
+.req-wrap{padding:22px 0 0}
+.tool[data-t=p] .o:not(.tP),.after[data-t=p] .o:not(.tP){display:none!important}
+.tool[data-t=z] .o:not(.tZ),.after[data-t=z] .o:not(.tZ){display:none!important}
+.tool[data-t=d] .o:not(.tD),.after[data-t=d] .o:not(.tD){display:none!important}
+.tool[data-t=o] .o:not(.tO),.after[data-t=o] .o:not(.tO){display:none!important}
+.dias{font-size:14px;color:var(--blue);font-weight:600;margin:0}
+.tool select#ejSel{max-width:100%}
+.tool .warn{border-left:4px solid var(--red)}
+.tipo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.tipo label{display:flex!important;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font-weight:600}
+.tipo label>span{flex:1 1 auto;min-width:0}
+.tipo label small{display:block;font-weight:400;color:var(--mut);font-size:13.5px}
+.tool .tipo input{width:20px;height:20px;padding:0;margin-top:2px;flex:none;accent-color:var(--blue)}
+.tipo label:has(input:checked){border-color:var(--blue);background:var(--tint)}
+.tool select#ejSel{width:auto;min-height:44px;font-weight:600}
+@media(max-width:600px){.tipo{grid-template-columns:minmax(0,1fr)}}
+
+
+.req{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.req li{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 8px;font-size:14px;background:var(--bg)}
+.req i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;flex:none}
+.req li.ok{border-color:var(--blue)}
+.req li.ok i{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.req li.opt i{border-style:dashed}
+.req small{color:var(--mut);font-size:13px}
+.tool .main{max-width:1180px!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(20px,3vw,40px);padding:18px max(4vw,16px) 40px;max-width:1320px;margin:0 auto;align-items:start}
+.side{position:sticky;top:12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:none}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tool button{font:600 15px var(--sans);min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tool button:hover{border-color:var(--ink)}
+.tool button:focus-visible,.tool input:focus-visible,.tool textarea:focus-visible,.tool select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tool button.pri{background:var(--red);border-color:var(--red);color:#fff}
+.note{font-size:13px;color:var(--mut);margin:6px 0 0;min-height:1.2em}
+.paper{background:var(--paper);border:1px solid var(--line);box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(0,0,0,.45);padding:clamp(22px,4vw,48px) clamp(20px,4.5vw,56px);font:15.5px/1.7 var(--serif);max-height:calc(100vh - 140px);overflow:auto;text-align:justify;hyphens:auto}
+.paper p{margin:0 0 12px}
+.paper .sum{text-align:left;margin-left:50%;font-weight:600;line-height:1.45}
+.paper .to{font-weight:700;text-transform:uppercase;text-align:left}
+.paper h3{font:700 15.5px var(--serif);margin:18px 0 6px;text-align:left}
+.paper ol,.paper ul{margin:0 0 12px;padding-left:1.4em}
+.paper .sig{margin-top:56px;text-align:center}
+.paper .sig span.line{display:block;width:240px;max-width:80%;margin:0 auto 4px;border-top:1px solid var(--ink)}
+.blank{background:var(--blank);border-bottom:1.5px solid var(--red);padding:0 4px;color:var(--red);font:italic 13.5px var(--sans);white-space:nowrap}
+.hot{animation:hl 1.2s ease}
+@keyframes hl{from{background:color-mix(in srgb,var(--blue) 18%,transparent)}to{background:transparent}}
+@media(prefers-reduced-motion:reduce){.hot{animation:none}}
+.tool form{display:grid;gap:14px}
+.tool fieldset{border:1px solid var(--line);border-radius:14px;padding:16px 18px 18px;margin:0;display:grid;gap:12px;background:var(--bg)}
+.tool legend{font-weight:700;font-size:18px;padding:0 6px;display:flex;gap:10px;align-items:baseline}
+.tool legend em{font-style:normal;color:var(--red)}
+.why{background:var(--tint);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.5;margin:0}
+.why b.law{color:var(--blue);white-space:nowrap}
+.tool label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.tool label span.h{font-weight:400;color:var(--mut);font-size:13.5px}
+.tool input,.tool textarea,.tool select{font:16px var(--sans);padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);width:100%}
+.tool textarea{min-height:92px;resize:vertical;line-height:1.45}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.three{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:12px}
+.tool .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.tool .chk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--blue)}
+.tool .hide{display:none!important}
+.after{border-top:1px solid var(--line);background:var(--tint)}
+.after .in{max-width:1320px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,36px)}
+.after h2{font-size:1.3rem;line-height:1.2;margin:0 0 8px}
+.after ul{margin:0;padding-left:1.2em}
+.after li{margin-bottom:6px}
+.fine{max-width:1320px;margin:0 auto;padding:16px max(4vw,16px) 32px;font-size:13.5px;color:var(--mut)}
+@media(max-width:900px){.tool .main{max-width:1180px!important;grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}.paper{max-height:70vh}.after .in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.two,.three{grid-template-columns:minmax(0,1fr)}.paper .sum{margin-left:40%}.req li{font-size:13px}}
+@media print{body *{visibility:hidden}.wa-float{display:none}.paper,.paper *{visibility:visible}.paper{position:absolute;inset:0;border:0;box-shadow:none;max-height:none;overflow:visible}.blank{background:none;color:#000}}
+
+</style>
+</head>
+<body>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">&sect;</span>
+      <span class="brand-text">
+        <strong>HUGOSPERU</strong>
+        <small>Portafolio del Derecho</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="/materias/">Materias</a>
+      <a href="/materias/#estudio">El estudio</a>
+      <a href="/#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-wa btn-sm" href="https://wa.me/51999760751" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main id="contenido">
+
+
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Ubicación">
+        <a href="/">Inicio</a><span>/</span><a href="/materias/">Materias</a><span>/</span>Arma tu queja
+      </nav>
+      <h1>Arma tu queja</h1>
+      <p class="lead">¿Presentaste un trámite y nadie lo mueve, se venció el plazo y no te responden, o el servidor no hace lo que le toca? La queja por defectos de tramitación es el remedio para que el jefe de esa oficina ponga orden <b>mientras tu trámite sigue en curso</b>. Es gratuita, no necesita abogado y se resuelve en tres días. Elige el defecto, llena cada paso y mira cómo tu escrito se arma solo.</p>
+    </div>
+  </section>
+
+  <div class="tool" id="tool">
+  <div class="wrap req-wrap">
+  <ul class="req" id="req" aria-label="Requisitos de la queja"></ul>
+  </div>
+  <div class="main">
+  <form id="f" autocomplete="on">
+    <fieldset id="s0">
+      <legend><em>0</em> ¿Qué defecto tiene tu trámite?</legend>
+      <div class="tipo" role="radiogroup" aria-label="Defecto de tramitación">
+        <label for="tipoP"><input type="radio" name="tipo" id="tipoP" checked><span>Mi expediente está paralizado<small>Lleva semanas o meses sin movimiento, "en revisión" o "en despacho", y nadie te da razón.</small></span></label>
+        <label for="tipoZ"><input type="radio" name="tipo" id="tipoZ"><span>Se vencieron los plazos<small>La entidad tenía un plazo para resolver, emitir un informe o hacer una inspección, y no lo cumplió.</small></span></label>
+        <label for="tipoD"><input type="radio" name="tipo" id="tipoD"><span>El servidor no cumple sus deberes<small>No te deja ver tu expediente, no te informa su estado, te pide requisitos que no están en el TUPA o te trata mal.</small></span></label>
+        <label for="tipoO"><input type="radio" name="tipo" id="tipoO"><span>Se omitió un trámite<small>No elevaron tu apelación, no pidieron el informe, no notificaron o no programaron la inspección que el procedimiento exige.</small></span></label>
+      </div>
+      <p class="why">Rige el <b>artículo 169 del TUO de la Ley 27444</b>: en cualquier momento puedes quejarte de los defectos de tramitación, en especial la <b>paralización</b>, la <b>infracción de los plazos</b>, el <b>incumplimiento de los deberes funcionales</b> o la <b>omisión de trámites</b>, siempre que deban corregirse <b>antes de que se resuelva</b> tu caso en esa instancia. Si ya te resolvieron y no estás de acuerdo con la decisión, lo que corresponde es un recurso (reconsideración o apelación), no una queja.</p>
+    </fieldset>
+
+    <fieldset id="s1">
+      <legend><em>1</em> ¿A quién te diriges?</legend>
+      <p class="why">La queja se presenta ante el <b>superior jerárquico</b> de la autoridad que tramita tu expediente: el jefe de la oficina que lo tiene detenido. Por ejemplo, si el expediente está en la Subgerencia de Obras Privadas, la queja va al Gerente de Desarrollo Urbano. <b class="law">TUO Ley 27444, art. 169.2</b></p>
+      <label for="entidad">Entidad <span class="h">Nombre completo, tal como aparece en sus documentos</span><input id="entidad" placeholder="Municipalidad Distrital de ..."></label>
+      <label for="autoridad">Cargo del superior jerárquico <span class="h">Si no lo sabes, revisa el organigrama de la entidad en gob.pe o escribe: Gerente Municipal</span><input id="autoridad" placeholder="Gerente de Desarrollo Urbano"></label>
+    </fieldset>
+
+    <fieldset id="s2">
+      <legend><em>2</em> Motivo y sumilla</legend>
+      <p class="why">La sumilla resume tu escrito y va arriba a la derecha, desde la mitad de la hoja. Escribe en pocas palabras <b>de qué te quejas</b>. Con eso se arma la sumilla sola.</p>
+      <label for="motivo">Motivo de la queja<input id="motivo"></label>
+      <label for="sumilla">Sumilla <span class="h">Opcional. Si la dejas vacía, dirá "Queja por defecto de tramitación" seguida de tu motivo</span><input id="sumilla"></label>
+    </fieldset>
+
+    <fieldset id="s3">
+      <legend><em>3</em> Tus generales de ley</legend>
+      <p class="why">Son los datos que te identifican: nombres y apellidos completos, documento de identidad y domicilio. Usa los mismos que pusiste en tu expediente, para que la entidad lo ubique sin problemas. <b class="law">TUO Ley 27444, art. 124.1</b></p>
+      <label for="nombre">Nombres y apellidos completos<input id="nombre" autocomplete="name"></label>
+      <div class="three">
+        <label for="doctipo">Documento<select id="doctipo"><option>DNI</option><option>Carné de Extranjería</option><option>Pasaporte</option><option>RUC</option></select></label>
+        <label for="docnum">Número<input id="docnum" inputmode="numeric"></label>
+      </div>
+      <label for="domicilio">Domicilio real <span class="h">Calle, número, urbanización, distrito, provincia y departamento</span><input id="domicilio" autocomplete="street-address"></label>
+      <label class="chk"><input type="checkbox" id="otroDom"> Quiero recibir las notificaciones en otra dirección</label>
+      <label for="domNotif" class="hide" id="domNotifL">Domicilio para notificaciones<input id="domNotif"></label>
+      <div class="two">
+        <label for="correo">Correo electrónico <span class="h">Opcional</span><input id="correo" type="email" autocomplete="email"></label>
+        <label for="telefono">Teléfono <span class="h">Opcional</span><input id="telefono" type="tel" autocomplete="tel"></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="autoriza"> Autorizo que me notifiquen a este correo <span class="h">(art. 20.4 del TUO: la notificación electrónica requiere tu autorización expresa)</span></label>
+      <label class="chk"><input type="checkbox" id="repre"> Presento el escrito en representación de otra persona o empresa</label>
+      <div class="two hide" id="repBox">
+        <label for="repDe">¿A quién representas?<input id="repDe" placeholder="Nombre o razón social"></label>
+        <label for="repCalidad">¿En qué calidad? <span class="h">Apoderado, gerente general...</span><input id="repCalidad"></label>
+      </div>
+    </fieldset>
+
+    <fieldset id="s4">
+      <legend><em>4</em> Tu expediente</legend>
+      <p class="why">La queja siempre se refiere a un trámite <b>que sigue en curso</b>. Identifícalo bien: el número de expediente o de registro está en tu cargo de presentación o en el sistema de seguimiento de la entidad.</p>
+      <div class="two">
+        <label for="expNum">N.° de expediente o registro<input id="expNum" placeholder="2026-004512"></label>
+        <label for="expFecha">Fecha en que lo presentaste<input id="expFecha" type="date"></label>
+      </div>
+      <p class="dias" id="dias" aria-live="polite"></p>
+      <label for="expAsunto">¿Qué pediste? <span class="h">El trámite que iniciaste</span><input id="expAsunto" placeholder="una licencia de edificación para vivienda unifamiliar"></label>
+      <label for="expOrgano">¿Dónde está ahora tu expediente? <span class="h">La oficina que lo tiene, con su artículo (la Subgerencia..., el Área...). Lo ves en el sistema de seguimiento o preguntando en mesa de partes</span><input id="expOrgano" placeholder="la Subgerencia de Obras Privadas"></label>
+    </fieldset>
+
+    <fieldset id="s5">
+      <legend><em>5</em> ¿Contra quién es la queja?</legend>
+      <p class="why">El "quejado" es la <b>autoridad o el servidor que tramita tu expediente</b> y causa el defecto. Basta con su cargo; si sabes su nombre, mejor. El superior le pedirá un informe antes de resolver. <b class="law">TUO Ley 27444, art. 169.2</b></p>
+      <label class="chk"><input type="checkbox" id="sinNombre"> No sé su nombre: la queja irá contra quien ocupe el cargo</label>
+      <label for="quejado" id="quejadoL">Nombre del servidor o autoridad<input id="quejado"></label>
+      <label for="quejCargo">Cargo u oficina<input id="quejCargo" placeholder="Subgerente de Obras Privadas"></label>
+    </fieldset>
+
+    <fieldset id="s6">
+      <legend><em>6</em> ¿Qué pasó?</legend>
+      <p class="why">Cuenta en orden lo que pasó con tu trámite: qué presentaste, qué movimientos tuvo, desde cuándo está detenido y qué gestiones hiciste. <span class="o tP tZ">Indica también el <b>plazo que tenía la entidad</b>: si no conoces uno especial, el plazo general para resolver es de <b>30 días hábiles</b> (art. 153 del TUO); para un informe, 7 días (art. 143).</span><span class="o tD">Di <b>qué hizo o dejó de hacer</b> el servidor, con fecha y hora.</span><span class="o tO">Di <b>qué trámite se omitió</b> y por qué el procedimiento lo exige.</span></p>
+      <label for="hechos">Lo que pasó <span class="h">Un hecho por línea. El escrito los numera solo</span><textarea id="hechos" rows="5"></textarea></label>
+      <label for="plazo" class="o tP tZ tO">Plazo que tenía la entidad <span class="h">Opcional. Por ejemplo: 30 días hábiles para resolver</span><input id="plazo"></label>
+    </fieldset>
+
+    <fieldset id="s7">
+      <legend><em>7</em> Deber infringido y norma que lo exige</legend>
+      <p class="why">La ley pide que la queja <b>cite el deber infringido y la norma que lo exige</b>. Ya marcamos los que corresponden al defecto que elegiste; quita o agrega los que necesites. <b class="law">TUO Ley 27444, art. 169.2</b></p>
+      <div id="deberes" style="display:grid;gap:8px"></div>
+      <label for="otrosDeberes">Otros deberes o normas <span class="h">Uno por línea: el TUPA de la entidad, el reglamento del trámite, el plazo especial</span><textarea id="otrosDeberes" rows="2"></textarea></label>
+    </fieldset>
+
+    <fieldset id="s8">
+      <legend><em>8</em> Pruebas</legend>
+      <p class="why">Lo más importante es el <b>cargo</b> de tu escrito con el sello de recepción. Suma la impresión del seguimiento del expediente, los correos o constancias de tus visitas y cualquier documento que muestre el retraso.</p>
+      <label for="anexos">Documentos que adjunto <span class="h">Uno por línea</span><textarea id="anexos" rows="3"></textarea></label>
+    </fieldset>
+
+    <fieldset id="s9">
+      <legend><em>9</em> Qué pides que hagan</legend>
+      <p class="why">Si la queja es fundada, el superior <b>dicta medidas correctivas</b> para tu expediente y dispone que se investigue al responsable. Pide algo concreto: <span class="o tP tZ">que se impulse y resuelva tu expediente en un plazo breve.</span><span class="o tD">que se te permita ver tu expediente, que se te informe su estado o que no se te exijan requisitos indebidos.</span><span class="o tO">que se realice de inmediato el trámite omitido.</span> <b class="law">TUO Ley 27444, art. 169.5</b></p>
+      <label for="pedido">Solicito que se ordene...<textarea id="pedido"></textarea></label>
+      <label class="chk"><input type="checkbox" id="pideResp" checked> Pedir además que se inicien las acciones para determinar la responsabilidad del servidor</label>
+    </fieldset>
+
+    <fieldset id="s10">
+      <legend><em>10</em> Fundamentos de derecho</legend>
+      <p class="why">Son las normas que respaldan tu queja. Ya marcamos las principales.</p>
+      <div id="normas" style="display:grid;gap:8px"></div>
+      <label for="otrasNormas">Otras normas <span class="h">Una por línea</span><textarea id="otrasNormas" rows="2"></textarea></label>
+    </fieldset>
+
+    <fieldset id="s11">
+      <legend><em>11</em> Lugar, fecha y firma</legend>
+      <p class="why">Indica la ciudad y la fecha de presentación. Firma a mano al final; si no sabes o no puedes firmar, coloca tu huella digital. <b class="law">TUO Ley 27444, art. 124.3</b></p>
+      <div class="two">
+        <label for="lugar">Ciudad<input id="lugar" placeholder="Lima"></label>
+        <label for="fecha">Fecha<input id="fecha" type="date"></label>
+      </div>
+      <p class="why warn">La queja no es para discutir si te dieron o no la razón: sirve para corregir cómo se tramita tu expediente. Si ya hay una resolución que te perjudica, impúgnala con un recurso dentro del plazo de 15 días hábiles.</p>
+    </fieldset>
+  </form>
+
+  <aside class="side" aria-label="Vista previa del escrito">
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Modo"><button type="button" id="mDatos" aria-pressed="true">Con mis datos</button><button type="button" id="mMolde" aria-pressed="false">Molde en blanco</button></div>
+      <button type="button" class="pri" id="bCopy">Copiar texto</button>
+      <button type="button" id="bWord">Descargar Word</button>
+      <select id="ejSel" aria-label="Ver un ejemplo"><option value="">Ver ejemplo…</option><option value="licencia">Licencia de edificación paralizada</option><option value="ugel">Solicitud a la UGEL sin respuesta</option><option value="acceso">No me dejan ver mi expediente</option><option value="apelacion">No elevan mi apelación</option><option value="informe">Falta el informe técnico</option></select>
+      <button type="button" id="bReset">Borrar</button>
+    </div>
+    <article class="paper" id="paper"></article>
+    <p class="note" id="msg" role="status"></p>
+  </aside>
+</div>
+
+<section class="after" id="after">
+  <div class="in">
+    <div>
+      <h2>Antes de presentarla</h2>
+      <ul>
+        <li>La queja es <b>gratuita</b> y no necesita firma de abogado.</li>
+        <li>Verifica que tu trámite <b>siga en curso</b>. Si ya te resolvieron, la queja ya no procede: si no estás de acuerdo, presenta un recurso.</li>
+        <li><span>Si lo que quieres es pedir algo nuevo a la entidad, usa una <a href="/herramientas/solicitud/"><b>solicitud</b></a>; si fue un mal servicio, un <a href="/herramientas/reclamo/"><b>reclamo</b></a>; si el servidor cometió una falta grave, una <a href="/herramientas/denuncia/"><b>denuncia</b></a>.</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Al presentarla</h2>
+      <ul>
+        <li>Preséntala en mesa de partes (física o virtual) dirigida al superior jerárquico y pide tu <b>cargo</b> con fecha y sello.</li>
+        <li>Anota el número que le asignen a la queja: es distinto al de tu expediente.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Después</h2>
+      <ul>
+        <li>El superior pide un informe al quejado y debe <b>resolver en tres días</b> (art. 169.2).</li>
+        <li>Tu trámite <b>no se suspende</b> mientras se resuelve la queja, y lo que se decida no se puede apelar (art. 169.3).</li>
+        <li>Si es fundada, se dictan medidas correctivas para tu expediente y se dispone investigar al responsable (art. 169.5).</li>
+        <li class="o tP tZ">Si el plazo ya venció, revisa también si tu trámite tiene <b>silencio administrativo</b>: positivo (se entiende aprobado) o negativo (puedes apelar como si te lo hubieran negado). Lo dice el TUPA de la entidad.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="wrap"><p class="fine">Guía orientativa basada en el TUO de la Ley 27444, Ley del Procedimiento Administrativo General (D.S. 004-2019-JUS). No reemplaza la asesoría de un abogado en casos complejos. Tus datos se quedan en este navegador y no se envían a ningún lugar.</p></div>
+
+
+  </div>
+<script>
+{
+const TUO="TUO de la Ley N.° 27444, Ley del Procedimiento Administrativo General, aprobado por Decreto Supremo N.° 004-2019-JUS";
+const DEBERES=[
+ {id:"d1",g:"pzdo",on:"pzo",t:"El deber de impulsar de oficio el procedimiento y ordenar los actos que convengan a su trámite, conforme al principio de impulso de oficio (numeral 1.3 del artículo IV del Título Preliminar del "+TUO+")."},
+ {id:"d2",g:"pz",on:"pz",t:"La obligatoriedad de los plazos, que son máximos y obligan por igual a la administración y a los administrados (artículo 142 del TUO de la Ley N.° 27444)."},
+ {id:"d3",g:"pzo",on:"z",t:"Los plazos máximos para los actos de trámite: derivar el escrito a la unidad competente el mismo día de su presentación, realizar los actos de mero trámite en tres días y emitir dictámenes, peritajes e informes en siete días (artículo 143 del TUO de la Ley N.° 27444)."},
+ {id:"d4",g:"pz",on:"pz",t:"El plazo máximo de treinta (30) días hábiles para resolver el procedimiento de evaluación previa, salvo que una ley establezca uno distinto (artículo 153 del TUO de la Ley N.° 27444)."},
+ {id:"d5",g:"pzdo",on:"pdo",t:"Los deberes de las autoridades en los procedimientos, entre ellos actuar dentro de su competencia, encauzar de oficio el procedimiento, realizar las actuaciones a su cargo en tiempo hábil y resolver expresamente las solicitudes (artículo 86 del TUO de la Ley N.° 27444)."},
+ {id:"d6",g:"d",on:"d",t:"Los derechos del administrado a ser tratado con respeto, a conocer el estado de tramitación de su procedimiento y a acceder en cualquier momento a su expediente (artículo 66 del TUO de la Ley N.° 27444)."},
+ {id:"d7",g:"d",on:"",t:"La prohibición de exigir requisitos, documentos o pagos que no estén previstos en el Texto Único de Procedimientos Administrativos (TUPA) de la entidad (artículos 48 y 49 del TUO de la Ley N.° 27444)."},
+ {id:"d8",g:"o",on:"",t:"El deber de elevar el recurso de apelación al superior jerárquico, pues este se dirige a la misma autoridad que expidió el acto impugnado para que eleve lo actuado (artículo 220 del TUO de la Ley N.° 27444)."},
+];
+const NORMAS=[
+ {id:"n1",t:"Artículo 2, inciso 20 de la Constitución Política del Perú, que reconoce el derecho de petición y el deber de la autoridad de dar respuesta dentro del plazo legal.",on:true},
+ {id:"n2",t:"Artículo 169 del "+TUO+", que faculta al administrado a formular queja contra los defectos de tramitación, en especial los que supongan paralización, infracción de los plazos, incumplimiento de los deberes funcionales u omisión de trámites.",on:true},
+ {id:"n3",t:"Artículo 154 del TUO de la Ley N.° 27444: el incumplimiento injustificado de los plazos genera responsabilidad disciplinaria para la autoridad obligada.",on:true},
+ {id:"n4",t:"Artículo 261 del TUO de la Ley N.° 27444, que tipifica como faltas administrativas de las autoridades y del personal, entre otras, negarse a recibir solicitudes y no resolver dentro del plazo de manera negligente o injustificada.",on:true},
+ {id:"n5",t:"Numeral 1.9 del artículo IV del Título Preliminar del TUO de la Ley N.° 27444, sobre el principio de celeridad.",on:false},
+];
+const F=["tipoP","tipoZ","tipoD","tipoO","autoridad","entidad","sumilla","motivo","nombre","doctipo","docnum","domicilio","otroDom","domNotif","correo","telefono","autoriza","repre","repDe","repCalidad","expNum","expFecha","expAsunto","expOrgano","sinNombre","quejado","quejCargo","hechos","plazo","otrosDeberes","anexos","pedido","pideResp","otrasNormas","lugar","fecha",...DEBERES.map(n=>n.id),...NORMAS.map(n=>n.id)];
+const BASE={nombre:"María Elena Huamán Rojas",doctipo:"DNI",docnum:"42587136",domicilio:"Jr. Los Jazmines 248, Urb. Santa Rosa, distrito de Ate, provincia y departamento de Lima",correo:"maria.huaman@correo.pe",telefono:"987 654 312",autoriza:true,lugar:"Lima",pideResp:true};
+const EJS={
+ licencia:{tipoP:true,entidad:"Municipalidad Distrital de Ate",autoridad:"Gerente de Desarrollo Urbano",motivo:"paralización de mi trámite de licencia de edificación",expNum:"2026-018745",expFecha:"2026-07-14",expAsunto:"una licencia de edificación, modalidad B, para vivienda unifamiliar",expOrgano:"la Subgerencia de Obras Privadas",quejCargo:"Subgerente de Obras Privadas",sinNombre:true,hechos:"Mi solicitud cumplía todos los requisitos del TUPA y pagué los derechos de trámite.\nEl 22 de julio de 2026 el expediente fue derivado a la Subgerencia de Obras Privadas para la verificación técnica.\nDesde esa fecha el sistema de seguimiento lo muestra \"en revisión\" en la misma oficina, sin ningún movimiento.\nAcudí el 15 de septiembre y el 20 de octubre de 2026 a preguntar, y solo me indicaron que \"está en cola\".",plazo:"15 días hábiles para la verificación técnica, según el TUPA",anexos:"Copia simple de mi DNI\nCargo de presentación de la solicitud\nImpresión del seguimiento del expediente\nComprobante de pago de los derechos de trámite",pedido:"al quejado que, en el plazo máximo de cinco días hábiles, realice la verificación técnica y emita pronunciamiento sobre mi solicitud de licencia"},
+ ugel:{tipoZ:true,entidad:"Unidad de Gestión Educativa Local N.° 06 - Ate",autoridad:"Director de la Unidad de Gestión Educativa Local N.° 06",motivo:"vencimiento del plazo para resolver mi solicitud de reconocimiento de tiempo de servicios",expNum:"MPT2026-EXT-0045871",expFecha:"2026-08-03",expAsunto:"el reconocimiento de tiempo de servicios como docente contratada",expOrgano:"el Área de Gestión de Recursos Humanos",quejado:"Carlos Alberto Ríos Paredes",quejCargo:"Jefe del Área de Gestión de Recursos Humanos",hechos:"Adjunté a mi solicitud mis contratos y boletas de pago.\nEl 5 de agosto de 2026 el expediente fue derivado al Área de Gestión de Recursos Humanos.\nHan transcurrido más de cuatro meses sin que se emita la resolución ni se me formule observación alguna.",plazo:"30 días hábiles para resolver",anexos:"Copia simple de mi DNI\nCargo de presentación de la solicitud\nImpresión del seguimiento del expediente en el sistema",pedido:"al quejado que emita la resolución que corresponda a mi solicitud en el plazo máximo de cinco días hábiles"},
+ acceso:{tipoD:true,entidad:"Gobierno Regional de Lima",autoridad:"Gerente Regional de Desarrollo Económico",motivo:"negativa a permitirme el acceso a mi expediente y a informarme sobre su estado",expNum:"2026-0034512",expFecha:"2026-09-10",expAsunto:"una autorización para la instalación de un vivero forestal",expOrgano:"la Subgerencia Regional de Promoción Agraria",quejado:"",sinNombre:true,quejCargo:"Subgerente Regional de Promoción Agraria",hechos:"El 2 de diciembre de 2026 acudí a la Subgerencia para revisar mi expediente y conocer su estado.\nEl servidor que me atendió se negó a mostrármelo, indicándome que \"los expedientes en trámite no se muestran al público\".\nTampoco me informó en qué etapa se encuentra ni cuándo será resuelto.",anexos:"Copia simple de mi DNI\nCargo de presentación de la solicitud\nCopia del escrito de lectura de expediente presentado el 2 de diciembre de 2026",pedido:"al quejado que me permita, en un plazo no mayor de dos días hábiles, revisar y obtener copias de mi expediente, y que me informe por escrito su estado de tramitación"},
+ apelacion:{tipoO:true,entidad:"Municipalidad Provincial de Huancayo",autoridad:"Gerente Municipal",motivo:"omisión de elevar mi recurso de apelación al superior jerárquico",expNum:"2026-056321",expFecha:"2026-10-06",expAsunto:"mediante recurso de apelación, que se revoque la Resolución de Subgerencia N.° 412-2026, que me impuso una multa",expOrgano:"la Subgerencia de Fiscalización",quejCargo:"Subgerente de Fiscalización",sinNombre:true,hechos:"Conforme a ley, dirigí el recurso a la Subgerencia de Fiscalización para que lo eleve a la Gerencia de Servicios a la Ciudad.\nA la fecha, la Subgerencia no ha elevado el expediente: el recurso sigue en su despacho.\nMientras tanto, he recibido una notificación de cobranza de la multa impugnada.",plazo:"el mismo día para derivar el escrito y tres días para los actos de mero trámite",anexos:"Copia simple de mi DNI\nCargo del recurso de apelación\nNotificación de cobranza recibida",pedido:"al quejado que eleve de inmediato el recurso de apelación y el expediente al superior jerárquico, y que se suspenda la cobranza mientras el recurso no sea resuelto"},
+ informe:{tipoO:true,entidad:"Municipalidad Distrital de Ate",autoridad:"Gerente de Desarrollo Económico",motivo:"omisión de programar la inspección técnica de seguridad necesaria para mi licencia de funcionamiento",expNum:"2026-021334",expFecha:"2026-10-20",expAsunto:"una licencia de funcionamiento para una bodega",expOrgano:"la Subgerencia de Licencias y Autorizaciones",quejCargo:"Subgerente de Licencias y Autorizaciones",sinNombre:true,hechos:"Mi solicitud cumplía todos los requisitos del TUPA.\nLa Subgerencia no ha solicitado a la unidad de Defensa Civil la inspección técnica de seguridad que el procedimiento exige.\nPor ello, mi solicitud no puede avanzar y mi negocio permanece cerrado.",plazo:"el que establece el TUPA para la inspección",anexos:"Copia simple de mi DNI\nCargo de presentación de la solicitud\nImpresión del seguimiento del expediente",pedido:"al quejado que solicite de inmediato la inspección técnica de seguridad y continúe el trámite de mi solicitud"}
+};
+const PH={p:{motivo:"paralización de mi expediente",pedido:"al quejado que impulse mi expediente y emita pronunciamiento en el plazo máximo de cinco días hábiles"},z:{motivo:"vencimiento del plazo para resolver mi solicitud",pedido:"al quejado que resuelva mi solicitud en el plazo máximo de cinco días hábiles"},d:{motivo:"negativa a mostrarme mi expediente",pedido:"al quejado que me permita revisar mi expediente y me informe por escrito su estado"},o:{motivo:"omisión de elevar mi recurso de apelación",pedido:"al quejado que realice de inmediato el trámite omitido"}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const hoy=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fechaLarga=v=>{if(!v)return"";const[y,m,d]=v.split("-").map(Number);return d+" de "+MES[m-1]+" de "+y};
+const habiles=v=>{if(!v)return 0;const[y,m,d]=v.split("-").map(Number);const a=new Date(y,m-1,d),b=new Date();b.setHours(0,0,0,0);let n=0;for(a.setDate(a.getDate()+1);a<=b;a.setDate(a.getDate()+1)){const w=a.getDay();if(w&&w<6)n++}return n};
+let molde=false;
+
+const chk=(L,cls)=>L.map(n=>`<label class="chk${cls?" o "+[...n.g].map(c=>"t"+c.toUpperCase()).join(" "):""}"><input type="checkbox" id="${n.id}"> ${esc(n.t)}</label>`).join("");
+$("deberes").innerHTML=chk(DEBERES,true);
+$("normas").innerHTML=chk(NORMAS,false);
+const defaults=t=>{DEBERES.forEach(n=>$(n.id).checked=n.on.includes(t));NORMAS.forEach(n=>$(n.id).checked=n.on)};
+const tipo=()=>$("tipoZ").checked?"z":$("tipoD").checked?"d":$("tipoO").checked?"o":"p";
+let lastT=null;
+$("fecha").value=hoy();
+
+const val=id=>{const e=$(id);return (e.type==="checkbox"||e.type==="radio")?e.checked:e.value.trim()};
+const get=id=>molde?(($(id).type==="checkbox"||$(id).type==="radio")?val(id):""):val(id);
+const lines=id=>get(id).split("\n").map(s=>s.trim()).filter(Boolean);
+const dot=s=>s.b!==undefined?".":(/[.]$/.test(s)?"":".");
+const noDot=s=>typeof s==="string"?s.replace(/[.]$/,""):s;
+
+function build(){
+  const t=tipo(),B=l=>({b:l}),V=(id,l)=>get(id)?get(id):B(l);
+  const P=[];const para=(...x)=>P.push({p:x});const head=h=>P.push({h});
+  const sp=get("sumilla")||(get("motivo")?"Queja por defecto de tramitación por "+noDot(get("motivo")):"");
+  P.push({sum:["SUMILLA: ",sp?sp:B("queja por defecto de tramitación por (motivo)")]});
+  P.push({to:["SEÑOR(A) ",get("autoridad")?get("autoridad").toUpperCase():B("cargo del superior jerárquico")],ent:[get("entidad")?get("entidad").toUpperCase():B("nombre de la entidad")]});
+  const g=[V("nombre","nombres y apellidos completos"),", identificado(a) con "+(molde?"DNI":val("doctipo"))+" N.° ",V("docnum","número"),", con domicilio real en ",V("domicilio","domicilio: calle, número, distrito, provincia")];
+  if(!molde&&val("otroDom"))g.push(", y con domicilio para notificaciones en ",V("domNotif","domicilio para notificaciones"));
+  if(molde)g.push(", correo electrónico ",B("correo"),", teléfono ",B("teléfono"));
+  else{
+    if(val("correo"))g.push(", correo electrónico "+val("correo")+(val("autoriza")?", al cual autorizo expresamente se me notifique conforme al numeral 20.4 del artículo 20 del TUO de la Ley N.° 27444":""));
+    if(val("telefono"))g.push(", teléfono "+val("telefono"));
+    if(val("repre"))g.push(", actuando en calidad de ",V("repCalidad","calidad")," de ",V("repDe","nombre o razón social del representado"));
+  }
+  g.push(", ante usted respetuosamente me presento y digo:");
+  para(...g);
+
+  head("I. QUEJA POR DEFECTO DE TRAMITACIÓN");
+  const sinN=!molde&&val("sinNombre");
+  const q=sinN?["el (la) ",V("quejCargo","cargo del quejado")]:[V("quejado","nombre del quejado"),", ",V("quejCargo","cargo u oficina")];
+  para("Al amparo del artículo 169 del TUO de la Ley N.° 27444, formulo QUEJA POR DEFECTO DE TRAMITACIÓN contra ",...q,", por ",noDot(V("motivo","motivo de la queja")),", en el procedimiento que se sigue en el expediente N.° ",V("expNum","número de expediente"),", que se encuentra en trámite ante ",V("expOrgano","oficina donde está el expediente"),", conforme a los fundamentos que paso a exponer.");
+
+  head("II. HECHOS");
+  const fe=molde?"":fechaLarga(val("expFecha"));
+  para("Con fecha ",fe||B("fecha de presentación"),", presenté ante su entidad un escrito en el que solicité ",noDot(V("expAsunto","lo que pediste")),", al que se asignó el expediente N.° ",V("expNum","número"),". Desde entonces ha ocurrido lo siguiente:");
+  const h=lines("hechos");P.push({ol:h.length?h:[B("primer hecho: qué pasó con tu trámite"),B("segundo hecho: desde cuándo está detenido")]});
+  if(t!=="d"){
+    if(get("plazo"))para("El plazo aplicable es de "+noDot(get("plazo"))+", el cual a la fecha se encuentra vencido sin que se haya cumplido la actuación debida.");
+    else if(molde)para("El plazo aplicable es de ",B("plazo legal"),", el cual a la fecha se encuentra vencido.");
+  }
+  para("Estos hechos constituyen un defecto de tramitación que debe ser subsanado antes de la resolución definitiva del asunto, conforme al numeral 169.1 del artículo 169 del TUO de la Ley N.° 27444.");
+
+  head("III. DEBER INFRINGIDO Y NORMA QUE LO EXIGE");
+  para("En cumplimiento del numeral 169.2 del artículo 169 del TUO de la Ley N.° 27444, preciso que el quejado ha infringido:");
+  const d=DEBERES.filter(x=>$(x.id).checked&&x.g.includes(t)).map(x=>x.t).concat(lines("otrosDeberes"));
+  P.push({ul:d.length?d:[B("deber infringido y norma que lo exige")]});
+
+  head("IV. MEDIOS PROBATORIOS");
+  para("Ofrezco los siguientes medios probatorios, que adjunto:");
+  const a=lines("anexos");
+  P.push({ol:a.length?a:[B("copia de DNI"),B("cargo de presentación del expediente")],ax:true});
+
+  head("V. FUNDAMENTOS DE DERECHO");
+  const n=NORMAS.filter(x=>$(x.id).checked).map(x=>x.t).concat(lines("otrasNormas"));
+  P.push({ul:n.length?n:[B("norma que respalda tu queja")]});
+
+  P.push({p:["POR TANTO:"]});
+  const ped=V("pedido","lo que pides que se ordene");
+  const resp=molde||val("pideResp");
+  para("A usted, señor(a) ",get("autoridad")||B("superior jerárquico"),", solicito correr traslado de la presente queja al quejado y resolverla dentro del plazo de tres días previsto en el numeral 169.2 del artículo 169 del TUO de la Ley N.° 27444, declarándola FUNDADA y ordenando, como medida correctiva, ",ped,dot(ped),resp?" Asimismo, solicito que se disponga el inicio de las actuaciones necesarias para determinar la responsabilidad del servidor, conforme al numeral 169.5 del citado artículo.":"");
+  P.push({p:["OTROSÍ DIGO: ","Dejo constancia de que, conforme al numeral 169.3 del artículo 169 del TUO de la Ley N.° 27444, la presente queja no suspende la tramitación del procedimiento principal, el cual debe continuar."]});
+  const fl=molde?"":fechaLarga(val("fecha"));
+  P.push({r:[V("lugar","ciudad"),", ",fl||B("fecha")]});
+  P.push({sig:[get("nombre")||B("nombres y apellidos"),(molde?"DNI":val("doctipo"))+" N.° ",get("docnum")||B("número")]});
+  return P;
+}
+const toHTML=x=>(Array.isArray(x)?x:[x]).map(s=>s&&s.b!==undefined?`<span class="blank">${esc(s.b)}</span>`:esc(s)).join("");
+const toTXT=x=>(Array.isArray(x)?x:[x]).map(s=>s&&s.b!==undefined?"________________":s).join("");
+function html(P){return P.map(o=>{
+  if(o.sum)return`<p class="sum">${toHTML(o.sum)}</p>`;
+  if(o.to)return`<p class="to" style="margin:0">${toHTML(o.ent)}</p><p class="to" style="margin:0">${toHTML(o.to)}</p><p>S.D.</p>`;
+  if(o.h)return`<h3>${esc(o.h)}</h3>`;
+  if(o.ol&&o.ax)return`<ul style="list-style:none;padding-left:0">${o.ol.map((s,i)=>`<li>1-${String.fromCharCode(65+i)}. ${toHTML(s)}</li>`).join("")}</ul>`;
+  if(o.ol)return`<ol>${o.ol.map(s=>`<li>${toHTML(s)}</li>`).join("")}</ol>`;
+  if(o.ul)return`<ul>${o.ul.map(s=>`<li>${toHTML(s)}</li>`).join("")}</ul>`;
+  if(o.r)return`<p style="text-align:right;margin-top:20px">${toHTML(o.r)}</p>`;
+  if(o.sig)return`<div class="sig"><span class="line"></span>${toHTML(o.sig[0])}<br>${toHTML(o.sig.slice(1))}<br><small>Firma o huella digital</small></div>`;
+  return`<p>${toHTML(o.p)}</p>`;}).join("")}
+function txt(P){return P.map(o=>{
+  if(o.sum)return"\t\t\t\t\t\t"+toTXT(o.sum);
+  if(o.to)return"\n"+toTXT(o.ent)+"\n"+toTXT(o.to)+"\nS.D.\n";
+  if(o.h)return"\n"+o.h;
+  if(o.ol&&o.ax)return o.ol.map((s,i)=>"1-"+String.fromCharCode(65+i)+". "+toTXT(s)).join("\n");
+  if(o.ol)return o.ol.map((s,i)=>(i+1)+". "+toTXT(s)).join("\n");
+  if(o.ul)return o.ul.map(s=>"- "+toTXT(s)).join("\n");
+  if(o.r)return"\n\t\t\t\t"+toTXT(o.r);
+  if(o.sig)return"\n\n\n\t\t____________________________\n\t\t"+toTXT(o.sig[0])+"\n\t\t"+toTXT(o.sig.slice(1));
+  return toTXT(o.p)+"\n";}).join("\n")}
+
+const REQ=[
+ {t:"Superior jerárquico",ok:()=>val("entidad")&&val("autoridad")},
+ {t:"Tus datos",ok:()=>val("nombre")&&val("docnum")&&val("domicilio")},
+ {t:"Tu expediente",ok:()=>val("expNum")&&val("expOrgano")},
+ {t:"Contra quién",ok:()=>val("quejCargo")&&(val("sinNombre")||val("quejado"))},
+ {t:"Qué pasó",ok:()=>val("hechos")},
+ {t:"Deber infringido",ok:()=>DEBERES.some(x=>$(x.id).checked&&x.g.includes(tipo()))||val("otrosDeberes")},
+ {t:"Qué pides",ok:()=>val("pedido")},
+ {t:"Cargo de tu trámite",ok:()=>val("anexos"),opt:true},
+ {t:"Firma",ok:()=>false,hand:true}
+];
+function renderReq(){
+  $("req").innerHTML=REQ.map(r=>{const ok=!!r.ok();return`<li class="${ok?"ok":""}${r.opt||r.hand?" opt":""}"><i aria-hidden="true">${ok?"✓":""}</i>${esc(r.t)} <small>${r.hand?"a mano":r.opt&&!ok?"si tienes":""}</small></li>`}).join("");
+}
+function render(){
+  const t=tipo();
+  if(lastT!==null&&t!==lastT)defaults(t);
+  lastT=t;
+  $("tool").dataset.t=t;$("after").dataset.t=t;
+  ["pedido","motivo"].forEach(id=>$(id).placeholder=PH[t][id]);
+  $("domNotifL").classList.toggle("hide",!val("otroDom"));
+  $("repBox").classList.toggle("hide",!val("repre"));
+  $("quejadoL").classList.toggle("hide",val("sinNombre"));
+  const hd=habiles(val("expFecha"));
+  $("dias").textContent=val("expFecha")&&hd>0?"Desde esa fecha han pasado unos "+hd+" días hábiles (sin descontar feriados).":"";
+  $("paper").innerHTML=html(build());
+  renderReq();
+}
+const KEY="queja27444";
+function save(){try{const o={};F.forEach(id=>{const e=$(id);o[id]=(e.type==="checkbox"||e.type==="radio")?e.checked:e.value});localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function load(o){F.forEach(id=>{if(!(id in o))return;const e=$(id);if((e.type==="checkbox"||e.type==="radio"))e.checked=!!o[id];else e.value=o[id]})}
+defaults("p");
+try{const s=localStorage.getItem(KEY);if(s)load(JSON.parse(s))}catch(e){}
+lastT=tipo();
+if(!$("fecha").value)$("fecha").value=hoy();
+
+$("f").addEventListener("input",()=>{render();save()});
+$("f").addEventListener("change",()=>{render();save()});
+$("f").addEventListener("submit",e=>e.preventDefault());
+const say=t=>{$("msg").textContent=t};
+const setMode=m=>{molde=m;$("mMolde").setAttribute("aria-pressed",m);$("mDatos").setAttribute("aria-pressed",!m);render();say(m?"Molde en blanco: cópialo o descárgalo para llenarlo a mano.":"")};
+$("mMolde").onclick=()=>setMode(true);
+$("mDatos").onclick=()=>setMode(false);
+$("ejSel").onchange=()=>{const k=$("ejSel").value;if(!k)return;const EJ={...BASE,...EJS[k]};F.forEach(id=>{const e=$(id);if(e.type==="checkbox")e.checked=!!EJ[id];else if(e.type==="radio")e.checked=!!EJ[id];else if(e.tagName==="SELECT")e.value=EJ[id]||"DNI";else if(id!=="fecha")e.value=EJ[id]||""});const t=tipo();defaults(t);if(k==="apelacion")$("d8").checked=true;lastT=t;$("ejSel").value="";setMode(false);save();say("Ejemplo cargado con datos ficticios. Cámbialos por los tuyos.")};
+$("bReset").onclick=()=>{if($("bReset").dataset.sure!=="1"){$("bReset").dataset.sure="1";$("bReset").textContent="¿Seguro? Borrar";setTimeout(()=>{$("bReset").dataset.sure="";$("bReset").textContent="Borrar"},3000);return}
+  F.forEach(id=>{const e=$(id);if((e.type==="checkbox"||e.type==="radio"))e.checked=false;else if(e.tagName==="SELECT")e.selectedIndex=0;else e.value=""});$("tipoP").checked=true;$("pideResp").checked=true;defaults("p");lastT="p";$("fecha").value=hoy();$("bReset").dataset.sure="";$("bReset").textContent="Borrar";render();save();say("Formulario vacío.")};
+$("bCopy").onclick=async()=>{try{await navigator.clipboard.writeText(txt(build()));say("Texto copiado. Pégalo en Word o en un correo.")}catch(e){say("No se pudo copiar automáticamente. Selecciona el texto de la hoja y cópialo.")}};
+$("bWord").onclick=()=>{
+  const doc=`<html><head><meta charset="utf-8"><style>body{font:12pt "Times New Roman",serif;line-height:1.5;text-align:justify}.sum{margin-left:50%;font-weight:bold}.to{font-weight:bold}h3{font-size:12pt}.sig{text-align:center;margin-top:60pt}.line{display:block;border-top:1px solid #000;width:200pt;margin:0 auto}.blank{color:#000}</style></head><body>${$("paper").innerHTML.replace(/<span class="blank">[^<]*<\/span>/g,"________________")}</body></html>`;
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+doc],{type:"application/msword"}));a.download=(molde?"molde-queja":"queja")+".doc";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);say("Archivo descargado. Ábrelo con Word para imprimir.");
+};
+render();
+
+}
+</script>
+  </main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="footer-brand">&copy; 2026 HUGOSPERU &middot; Portafolio del Derecho</p>
+      <p class="small">Contenido informativo. No constituye asesoría legal para un caso concreto.</p>
+    </div>
+    <nav class="footer-nav" aria-label="Enlaces del pie">
+      <a href="/aviso-de-privacidad.html">Aviso de privacidad</a>
+      <a href="/materias/">Materias</a>
+      <a href="mailto:hugosperu@gmail.com">Contacto</a>
+    </nav>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/51999760751" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Z"/>
+  </svg>
+</a>
+
+</body>
+</html>
