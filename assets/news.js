@@ -118,9 +118,18 @@
     video.loop = items.length === 1;
     var p = video.play();
     if (p && p.catch) p.catch(function () {});
-    if (user) items[i].scrollIntoView({ block: 'nearest' });
+    if (user) list.scrollTo({ left: items[i].offsetLeft - list.offsetLeft, behavior: 'smooth' });
   }
   items.forEach(function (li, k) {
+    var label = li.textContent.trim(), m = label.split('·');
+    var short = (m[1] || label).trim().replace(/\s\d{4}$/, '');
+    li.setAttribute('aria-label', label);
+    li.title = label;
+    li.textContent = '';
+    var img = document.createElement('img');
+    img.src = li.getAttribute('data-poster') || ''; img.alt = ''; img.loading = 'lazy';
+    var sp = document.createElement('span'); sp.textContent = short;
+    li.appendChild(img); li.appendChild(sp);
     li.tabIndex = 0;
     li.addEventListener('click', function () { play(k, true); });
     li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(k, true); } });

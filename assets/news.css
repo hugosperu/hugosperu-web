@@ -123,11 +123,13 @@ body.news .skip { background: #d7141a; }
 .cita-screen { position: relative; aspect-ratio: 1 / 1; margin: 0 auto; border-radius: 14px; overflow: hidden; background: #000; }
 .cita-screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cita-sound { position: absolute; right: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .6); color: #fff; font-size: 1.1rem; cursor: pointer; }
-.cita-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 132px; overflow-y: auto; }
-.cita-list li { font-size: .84rem; color: #aab2c0; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
-.cita-list li:hover { background: #1b2030; color: #fff; }
-.cita-list li.on { background: #d7141a; color: #fff; font-weight: 700; }
-.cita-list li::before { content: "▶  "; font-size: .7rem; }
+.cita-list { list-style: none; margin: 10px 0 0; padding: 0 0 4px; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 16px) / 3); gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.cita-list li { scroll-snap-align: start; cursor: pointer; border-radius: 10px; padding: 4px; color: #aab2c0; font-size: .74rem; text-align: center; border: 2px solid transparent; background: #1a1e29; }
+.cita-list li img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 7px; background: #000; }
+.cita-list li span { display: block; padding: 5px 2px 2px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cita-list li:hover { color: #fff; border-color: #3a4256; }
+.cita-list li.on { border-color: #d7141a; color: #fff; background: #2a1215; }
+.cita-list li.on span::before { content: "▶ "; color: #ff5a5f; }
 .cita-more { display: block; text-align: center; margin-top: 8px; font-size: .85rem; font-weight: 700; color: #ff5a5f; text-decoration: none; }
 
 /* Tarjeta fija destacada (Némesis en Odysee) */
