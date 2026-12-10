@@ -117,7 +117,16 @@ body.news .skip { background: #d7141a; }
 
 /* Portada con videos CITA GEOPOLÍTICA al costado */
 .nhero-grid { display: grid; gap: 40px; align-items: center; }
-@media (min-width: 960px) { .nhero-grid { grid-template-columns: minmax(0, 1fr) 420px; gap: 56px; } }
+@media (min-width: 960px) { .nhero-grid { grid-template-columns: minmax(0, 1fr) 420px; gap: 56px; } .pglobal { grid-column: 1 / -1; } }
+@media (min-width: 1240px) { .nhero-grid { max-width: 1360px; grid-template-columns: minmax(0, 1fr) 400px 340px; gap: 32px; } .pglobal { grid-column: auto; } }
+.pglobal { background: #12151d; border: 1px solid #2a3040; border-radius: 20px; padding: 14px; box-shadow: 0 30px 60px -25px rgba(200, 160, 60, .35); width: 100%; max-width: 440px; justify-self: center; }
+.pg-list { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 12px; }
+.pg-list::-webkit-scrollbar { display: none; }
+.pg-list li { scroll-snap-align: start; }
+.pg-list img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; background: #000; }
+.pg-dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+.pg-dots button { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; background: #3a4256; cursor: pointer; }
+.pg-dots button.on { background: #e0b84a; }
 .cita { background: #12151d; border: 1px solid #2a3040; border-radius: 20px; padding: 14px; box-shadow: 0 30px 60px -25px rgba(215, 20, 26, .45); width: 100%; max-width: 440px; justify-self: center; }
 .cita-head { display: flex; align-items: center; gap: 8px; font-weight: 900; letter-spacing: .12em; font-size: .8rem; color: #fff; padding: 2px 4px 10px; }
 .cita-screen { position: relative; aspect-ratio: 1 / 1; margin: 0 auto; border-radius: 14px; overflow: hidden; background: #000; }
