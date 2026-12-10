@@ -619,3 +619,7 @@ a { color: var(--navy-2); }
 @media (min-width: 700px) { .lr-cols .lr { columns: 2; } }
 @media (min-width: 1000px) { .lr-cols .lr { columns: 3; } }
 .lr-cols .lr li { break-inside: avoid; }
+
+/* Botón de correo (reemplaza a WhatsApp) */
+.btn-mail, .prose a.btn-mail { background: #d7141a; color: #fff; text-decoration: none; }
+.btn-mail:hover, .prose a.btn-mail:hover { background: #b51015; color: #fff; }
