@@ -38,7 +38,7 @@ body.news .nav a:hover { color: #fff; border-color: #d7141a; }
 .kicker { display: inline-flex; align-items: center; gap: 10px; text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; font-weight: 800; color: #ff5a5f; margin-bottom: 22px; }
 .dot { width: 10px; height: 10px; border-radius: 50%; background: #ff2d33; box-shadow: 0 0 0 0 rgba(255, 45, 51, .7); animation: pulse 1.6s infinite; }
 @keyframes pulse { 70% { box-shadow: 0 0 0 12px rgba(255, 45, 51, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 45, 51, 0); } }
-.nhero h1 { font-size: clamp(2.6rem, 8vw, 5.6rem); line-height: 1; font-weight: 900; margin-bottom: .35em; }
+.nhero h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; font-weight: 900; margin-bottom: .35em; }
 .nhero h1 span { color: #ff2d33; }
 .nlead { font-size: clamp(1.05rem, 2vw, 1.3rem); color: #c9ced8; max-width: 60ch; }
 
