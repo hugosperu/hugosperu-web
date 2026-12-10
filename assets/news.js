@@ -118,22 +118,12 @@
     video.loop = items.length === 1;
     var p = video.play();
     if (p && p.catch) p.catch(function () {});
-    if (user) list.scrollTo({ left: items[i].offsetLeft - list.offsetLeft, behavior: 'smooth' });
+    if (now) now.textContent = items[i].textContent.trim();
   }
-  items.forEach(function (li, k) {
-    var label = li.textContent.trim(), m = label.split('·');
-    var short = (m[1] || label).trim().replace(/\s\d{4}$/, '');
-    li.setAttribute('aria-label', label);
-    li.title = label;
-    li.textContent = '';
-    var img = document.createElement('img');
-    img.src = li.getAttribute('data-poster') || ''; img.alt = ''; img.loading = 'lazy';
-    var sp = document.createElement('span'); sp.textContent = short;
-    li.appendChild(img); li.appendChild(sp);
-    li.tabIndex = 0;
-    li.addEventListener('click', function () { play(k, true); });
-    li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(k, true); } });
-  });
+  var now = document.getElementById('cita-now');
+  var prev = document.getElementById('cita-prev'), next = document.getElementById('cita-next');
+  if (prev) prev.addEventListener('click', function () { play(i - 1, true); });
+  if (next) next.addEventListener('click', function () { play(i + 1, true); });
   video.addEventListener('ended', function () { play(i + 1); });
   sound.addEventListener('click', function () {
     video.muted = !video.muted;

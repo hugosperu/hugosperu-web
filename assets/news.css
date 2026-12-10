@@ -118,7 +118,7 @@ body.news .skip { background: #d7141a; }
 /* Portada con videos CITA GEOPOLÍTICA al costado */
 .nhero-grid { display: grid; gap: 40px; align-items: center; }
 @media (min-width: 960px) { .nhero-grid { grid-template-columns: minmax(0, 1fr) 420px; gap: 56px; } .pglobal { grid-column: 1 / -1; } }
-@media (min-width: 1240px) { .nhero-grid { max-width: 1360px; grid-template-columns: minmax(0, 1fr) 400px 340px; gap: 32px; } .pglobal { grid-column: auto; } }
+@media (min-width: 1240px) { .nhero-grid { max-width: 1360px; grid-template-columns: minmax(0, 1fr) 370px 370px; gap: 28px; align-items: stretch; } .nhero-text { align-self: center; } .pglobal { grid-column: auto; } .cita, .pglobal { display: flex; flex-direction: column; justify-content: center; } }
 .pglobal { background: #12151d; border: 1px solid #2a3040; border-radius: 20px; padding: 14px; box-shadow: 0 30px 60px -25px rgba(200, 160, 60, .35); width: 100%; max-width: 440px; justify-self: center; }
 .pg-list { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 12px; }
 .pg-list::-webkit-scrollbar { display: none; }
@@ -132,13 +132,11 @@ body.news .skip { background: #d7141a; }
 .cita-screen { position: relative; aspect-ratio: 1 / 1; margin: 0 auto; border-radius: 14px; overflow: hidden; background: #000; }
 .cita-screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cita-sound { position: absolute; right: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .6); color: #fff; font-size: 1.1rem; cursor: pointer; }
-.cita-list { list-style: none; margin: 10px 0 0; padding: 0 0 4px; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 16px) / 3); gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
-.cita-list li { scroll-snap-align: start; cursor: pointer; border-radius: 10px; padding: 4px; color: #aab2c0; font-size: .74rem; text-align: center; border: 2px solid transparent; background: #1a1e29; }
-.cita-list li img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 7px; background: #000; }
-.cita-list li span { display: block; padding: 5px 2px 2px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.cita-list li:hover { color: #fff; border-color: #3a4256; }
-.cita-list li.on { border-color: #d7141a; color: #fff; background: #2a1215; }
-.cita-list li.on span::before { content: "▶ "; color: #ff5a5f; }
+.cita-list { display: none; }
+.cita-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.cita-nav button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #2a3040; background: #1a1e29; color: #fff; font-size: 1rem; cursor: pointer; }
+.cita-nav button:hover { background: #d7141a; border-color: #d7141a; }
+.cita-now { flex: 1; text-align: center; font-size: .86rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cita-more { display: block; text-align: center; margin-top: 8px; font-size: .85rem; font-weight: 700; color: #ff5a5f; text-decoration: none; }
 
 /* Tarjeta fija destacada (Némesis en Odysee) */
