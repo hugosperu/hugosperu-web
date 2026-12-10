@@ -104,6 +104,9 @@ body.news .nav a:hover { color: #fff; border-color: #d7141a; }
 /* Contacto y pie */
 body.news .contacto { max-width: 1120px; }
 body.news .contact-item { background: #151924; border-color: #222838; }
+body.news .contact-item.contact-main { background: #d7141a; border-color: #d7141a; }
+body.news .contact-item.contact-main .ci-label { color: #ffd6d7; }
+body.news .contact-item.contact-main:hover { background: #b51015; }
 body.news .ci-label { color: #9aa3b2; }
 body.news .ci-value { color: #fff; font-family: var(--sans); font-weight: 700; }
 body.news .site-footer { background: #07080c; border-top: 1px solid #1f2430; }
