@@ -143,3 +143,20 @@
   });
   play(0);
 })();
+
+(function () {
+  var list = document.getElementById('pg-list'), dots = document.getElementById('pg-dots');
+  if (!list || !dots) return;
+  var items = [].slice.call(list.children), i = 0, t;
+  if (items.length < 2) return;
+  var btns = items.map(function (li, k) {
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Foto ' + (k + 1));
+    b.addEventListener('click', function () { go(k); restart(); });
+    dots.appendChild(b); return b;
+  });
+  function mark() { btns.forEach(function (b, k) { b.classList.toggle('on', k === i); }); }
+  function go(k) { i = (k + items.length) % items.length; list.scrollTo({ left: items[i].offsetLeft - list.offsetLeft, behavior: 'smooth' }); mark(); }
+  function restart() { clearInterval(t); t = setInterval(function () { go(i + 1); }, 9000); }
+  list.addEventListener('scroll', function () { var k = Math.round(list.scrollLeft / list.clientWidth); if (k !== i) { i = k; mark(); } }, { passive: true });
+  mark(); restart();
+})();
