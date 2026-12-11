@@ -77,7 +77,13 @@
           if (!isNaN(d)) cap.appendChild(el('time', null, fmt.format(d)));
           cap.appendChild(el('strong', null, text(p.title)));
           a.appendChild(cap);
-          li.appendChild(a); pg.appendChild(li);
+          li.appendChild(a);
+          var art = el('div', 'pg-art'), ex = text(p.excerpt || p.content || '');
+          if (ex) art.appendChild(el('p', null, ex.length > 260 ? ex.slice(0, 257).replace(/\s+\S*$/, '') + '…' : ex));
+          var more = el('a', 'pg-more', 'Leer el artículo completo →');
+          more.href = p.URL; more.target = '_blank'; more.rel = 'noopener';
+          art.appendChild(more);
+          li.appendChild(art); pg.appendChild(li);
         });
         pg.dispatchEvent(new Event('pg:ready'));
       })
