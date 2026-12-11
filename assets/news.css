@@ -120,8 +120,8 @@ body.news .skip { background: #d7141a; }
 
 /* Portada con videos CITA GEOPOLÍTICA al costado */
 .nhero-grid { display: grid; gap: 40px; align-items: center; }
-@media (min-width: 960px) { .nhero-grid { grid-template-columns: minmax(0, 1fr) 420px; gap: 56px; } .pglobal { grid-column: 1 / -1; } }
-@media (min-width: 1240px) { .nhero-grid { max-width: 1360px; grid-template-columns: minmax(0, 1fr) 370px 370px; gap: 28px; align-items: stretch; } .nhero-text { align-self: center; } .pglobal { grid-column: auto; } .cita, .pglobal { display: flex; flex-direction: column; justify-content: center; } }
+@media (min-width: 960px) { .nhero-grid { grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; } }
+@media (min-width: 1240px) { .nhero-grid { max-width: 1360px; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: stretch; } .pglobal { grid-column: auto; } .cita, .pglobal, .tgram { display: flex; flex-direction: column; justify-content: center; } }
 .pglobal { background: #12151d; border: 1px solid #2a3040; border-radius: 20px; padding: 14px; box-shadow: 0 30px 60px -25px rgba(200, 160, 60, .35); width: 100%; max-width: 440px; justify-self: center; }
 .pg-list { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 12px; }
 .pg-list::-webkit-scrollbar { display: none; }
@@ -175,3 +175,12 @@ body.news .skip { background: #d7141a; }
 .pin-lema { color: #ff5a5f !important; font-weight: 800; font-size: 1.05rem !important; }
 
 .feed-red { margin-top: 34px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.tgram { background: #12151d; border: 1px solid #2a3040; border-radius: 20px; padding: 14px; box-shadow: 0 30px 60px -25px rgba(40, 150, 220, .4); width: 100%; max-width: 440px; justify-self: center; }
+.tg-screen { display: block; position: relative; border-radius: 12px; overflow: hidden; background: #000; aspect-ratio: 1 / 1; }
+.tg-list { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+.tg-list li { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; }
+.tg-list li.on { opacity: 1; }
+.tg-list img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.tgram { order: 3; }

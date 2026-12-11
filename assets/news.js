@@ -150,3 +150,24 @@
   list.addEventListener('scroll', function () { var k = Math.round(list.scrollLeft / list.clientWidth); if (k !== i) { i = k; mark(); } }, { passive: true });
   mark(); restart();
 })();
+
+(function () {
+  var box = document.getElementById('tg-screen'), list = document.getElementById('tg-list'), dots = document.getElementById('tg-dots');
+  if (!box || !list) return;
+  var items = [].slice.call(list.children), i = 0, t;
+  if (items.length < 2) return;
+  var btns = items.map(function (li, k) {
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Imagen ' + (k + 1));
+    b.addEventListener('click', function () { show(k); });
+    if (dots) dots.appendChild(b); return b;
+  });
+  function show(k) {
+    i = (k + items.length) % items.length;
+    items.forEach(function (li, n) { li.classList.toggle('on', n === i); });
+    btns.forEach(function (b, n) { b.classList.toggle('on', n === i); });
+  }
+  box.addEventListener('mouseenter', function () { show(i + 1); clearInterval(t); t = setInterval(function () { show(i + 1); }, 1600); });
+  box.addEventListener('mouseleave', function () { clearInterval(t); });
+  box.addEventListener('touchstart', function (e) { if (e.touches.length === 1) { e.preventDefault(); show(i + 1); } }, { passive: false });
+  show(0);
+})();
