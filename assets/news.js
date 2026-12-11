@@ -207,29 +207,3 @@
   box.addEventListener('touchstart', function (e) { if (e.touches.length === 1) { e.preventDefault(); show(i + 1); } }, { passive: false });
   show(0);
 })();
-
-/* DIARIO DE HUGOSPERU: la lista de YouTube empieza por el video más reciente (el último de la lista). */
-(function () {
-  var f = document.getElementById('diario-yt');
-  if (!f) return;
-  var list = f.getAttribute('data-list');
-  window.onYouTubeIframeAPIReady = function () {
-    var done = false;
-    var p = new YT.Player('diario-yt', {
-      events: {
-        onReady: function () {
-          var tries = 0;
-          (function check() {
-            var ids = p.getPlaylist && p.getPlaylist();
-            if (ids && ids.length) {
-              if (!done && ids.length > 1) { done = true; p.cuePlaylist({ list: list, listType: 'playlist', index: ids.length - 1 }); }
-            } else if (tries++ < 20) setTimeout(check, 300);
-          })();
-        }
-      }
-    });
-  };
-  var s = document.createElement('script');
-  s.src = 'https://www.youtube.com/iframe_api';
-  document.head.appendChild(s);
-})();
