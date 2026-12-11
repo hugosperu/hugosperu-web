@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0b0d12">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/styles.css?v=20261206m">
-<link rel="stylesheet" href="/assets/news.css?v=20261211a">
+<link rel="stylesheet" href="/assets/news.css?v=20261211b">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PE">
 <meta property="og:title" content="HUGOSPERU · Noticias que importan, sin filtro">
@@ -65,15 +65,21 @@
 
   <section class="nhero" id="inicio">
     <div class="wrap nhero-grid">
-      <div class="nhero-text">
-      <p class="kicker"><span class="dot" aria-hidden="true"></span> En vivo desde el Perú para el mundo</p>
-      <h1>Las noticias que importan.<br><span>Sin filtro.</span></h1>
-      <p class="nlead">Geopolítica, política nacional, inteligencia artificial y economía digital. Lo que los grandes medios callan, explicado claro y directo.</p>
-      <div class="hero-actions">
-        <a class="btn btn-red" href="#videos">Ver videos y canales</a>
-        <a class="btn btn-outline" href="https://www.tiktok.com/@hugosperu.com" target="_blank" rel="noopener">Síguenos en TikTok</a>
-      </div>
-      </div>
+      <h1 class="sr-only">HUGOSPERU: las noticias que importan. Sin filtro.</h1>
+      <!-- TELEGRAM: las 4 imágenes diarias de la carpeta CITA Y ORACULO (las mismas que salen en Telegram). Súbelas a img/telegram/ y cambia las líneas <li>. -->
+      <aside class="tgram" aria-label="Imágenes del día en Telegram">
+        <div class="cita-head"><span class="dot" aria-hidden="true"></span> CITA Y ORÁKULO · TELEGRAM</div>
+        <a class="tg-screen" href="https://t.me/hhuayhua" target="_blank" rel="noopener" id="tg-screen" title="Pasa el mouse para ver la siguiente imagen">
+          <ol class="tg-list" id="tg-list">
+            <li class="on"><img src="/img/telegram/CITA_2026-12-11.jpg" width="900" height="900" alt="Cita del día, 11 dic 2026"></li>
+            <li><img src="/img/telegram/ORACULO_2026-12-11.jpg" width="900" height="900" loading="lazy" alt="Oráculo del día, 11 dic 2026"></li>
+            <li><img src="/img/telegram/FILOSOFIA_2026-12-11.jpg" width="900" height="900" loading="lazy" alt="Filosofía del día, 11 dic 2026"></li>
+            <li><img src="/img/telegram/CLASICA_2026-12-11.jpg" width="900" height="900" loading="lazy" alt="Cita clásica del día, 11 dic 2026"></li>
+          </ol>
+        </a>
+        <div class="pg-dots" id="tg-dots"></div>
+        <a class="cita-more" href="https://t.me/hhuayhua" target="_blank" rel="noopener">Síguenos en Telegram →</a>
+      </aside>
 
       <!-- CITA GEOPOLÍTICA: para añadir un video, súbelo a img/cita/ y agrega una línea <li> arriba del todo (el más nuevo primero). Se reproducen en orden. -->
       <aside class="cita" aria-label="Videos de DIARIO DE HUGOSPERU">
@@ -258,6 +264,6 @@
 </footer>
 
 
-<script src="/assets/news.js?v=20261210d" defer></script>
+<script src="/assets/news.js?v=20261211b" defer></script>
 </body>
 </html>
