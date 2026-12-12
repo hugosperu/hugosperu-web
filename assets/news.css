@@ -196,3 +196,13 @@ body.news .skip { background: #d7141a; }
 .pg-art p { margin: 0 0 8px; color: #c9cfdb; font-size: .92rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .pg-more { color: #e0b84a; font-weight: 700; font-size: .9rem; text-decoration: none; }
 .pg-more:hover { text-decoration: underline; }
+/* Tres tarjetas de portada del mismo tamaño y alineadas */
+@media (min-width: 960px) {
+  .nhero-grid { align-items: stretch; }
+  .nhero-grid > .cita, .nhero-grid > .pglobal, .nhero-grid > .tgram { max-width: none; width: 100%; display: flex; flex-direction: column; justify-content: flex-start; }
+  .cita-screen.cita-yt, .tg-screen, .pg-list img { aspect-ratio: 1 / 1; }
+  .pg-list img { object-position: top; }
+}
+@media (min-width: 1240px) {
+  .nhero-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1440px; }
+}
