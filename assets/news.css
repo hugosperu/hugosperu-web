@@ -217,3 +217,7 @@ body.news .skip { background: #d7141a; }
 /* Tarjeta X · Némesis 2030 */
 .pglobal.xcard { order: 3; } .pglobal.peru { order: 4; } .tgram { order: 5; }
 @media (min-width: 1500px) { .nhero-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 1900px; } }
+/* Tarjeta Instagram, entre Poder Sindical y X */
+.pglobal.igcard { order: 3; } .pglobal.xcard { order: 4; } .pglobal.peru { order: 5; } .tgram { order: 6; }
+@media (min-width: 1240px) { .nhero-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1500px; } }
+@media (min-width: 1800px) { .nhero-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 2300px; } }
