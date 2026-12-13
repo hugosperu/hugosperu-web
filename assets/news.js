@@ -240,3 +240,35 @@
     })
     .catch(function () {});
 })();
+
+/* Tarjeta POST PERÚ: última entrada con imagen de postperu2030.blogspot.com (feed JSONP de Blogger). */
+(function () {
+  var card = document.getElementById('pe-card');
+  var blog = card && card.getAttribute('data-blogger');
+  if (!blog) return;
+  function txt(h) { var d = document.createElement('div'); d.innerHTML = h || ''; return (d.textContent || '').replace(/\s+/g, ' ').trim(); }
+  window.__peFeed = function (j) {
+    var entries = (j && j.feed && j.feed.entry) || [], e = null, img = null, link = null;
+    entries.some(function (q) {
+      var html = (q.content || q.summary || {}).$t || '';
+      var m = /<img[^>]+src="(https:\/\/blogger\.googleusercontent\.com\/[^"]+)"/i.exec(html);
+      var l = (q.link || []).filter(function (x) { return x.rel === 'alternate'; })[0];
+      if (m && l && /^https:\/\//.test(l.href)) { e = q; img = m[1]; link = l.href; return true; }
+      return false;
+    });
+    if (!e) return;
+    var title = txt(e.title && e.title.$t);
+    var body = txt((e.content || e.summary).$t).replace(/^PER[ÚU]\s*\|\s*[^0-9]*\d+\s+\S+\s+\d{4}\s*/i, '');
+    var t = title.charAt(0) + title.slice(1).toLowerCase() + '. ' + body;
+    var i = document.getElementById('pe-img');
+    i.src = img.replace(/\/s\d+(-[a-z]+)?\//, '/s900/');
+    i.alt = 'Post Perú: ' + title;
+    document.getElementById('pe-link').href = link;
+    document.getElementById('pe-more').href = link;
+    document.getElementById('pe-text').textContent = t.length > 280 ? t.slice(0, 277).replace(/\s+\S*$/, '') + '…' : t;
+  };
+  var s = document.createElement('script');
+  s.src = 'https://' + blog + '/feeds/posts/default?alt=json-in-script&max-results=5&callback=__peFeed';
+  s.async = true;
+  document.head.appendChild(s);
+})();
