@@ -221,3 +221,5 @@ body.news .skip { background: #d7141a; }
 .pglobal.igcard { order: 3; } .pglobal.xcard { order: 4; } .pglobal.peru { order: 5; } .tgram { order: 6; }
 @media (min-width: 1240px) { .nhero-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1500px; } }
 @media (min-width: 1800px) { .nhero-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 2300px; } }
+/* Seis tarjetas en 3x2 también en pantallas grandes */
+@media (min-width: 1800px) { .nhero-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1500px; } }
