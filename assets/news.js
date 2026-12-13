@@ -196,20 +196,56 @@
 (function () {
   var box = document.getElementById('tg-screen'), list = document.getElementById('tg-list'), dots = document.getElementById('tg-dots');
   if (!box || !list) return;
-  var items = [].slice.call(list.children), i = 0, t;
-  if (items.length < 2) return;
-  var btns = items.map(function (li, k) {
-    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Imagen ' + (k + 1));
-    b.addEventListener('click', function () { show(k); });
-    if (dots) dots.appendChild(b); return b;
-  });
+  var items = [], btns = [], i = 0, t;
   function show(k) {
+    if (!items.length) return;
     i = (k + items.length) % items.length;
     items.forEach(function (li, n) { li.classList.toggle('on', n === i); });
     btns.forEach(function (b, n) { b.classList.toggle('on', n === i); });
   }
-  box.addEventListener('mouseenter', function () { show(i + 1); clearInterval(t); t = setInterval(function () { show(i + 1); }, 1600); });
+  function setup() {
+    items = [].slice.call(list.children); i = 0;
+    if (dots) dots.innerHTML = '';
+    btns = items.length < 2 ? [] : items.map(function (li, k) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Imagen ' + (k + 1));
+      b.addEventListener('click', function () { show(k); });
+      if (dots) dots.appendChild(b); return b;
+    });
+    show(0);
+  }
+  box.addEventListener('mouseenter', function () { if (items.length < 2) return; show(i + 1); clearInterval(t); t = setInterval(function () { show(i + 1); }, 1600); });
   box.addEventListener('mouseleave', function () { clearInterval(t); });
-  box.addEventListener('touchstart', function (e) { if (e.touches.length === 1) { e.preventDefault(); show(i + 1); } }, { passive: false });
-  show(0);
+  box.addEventListener('touchstart', function (e) { if (items.length > 1 && e.touches.length === 1) { e.preventDefault(); show(i + 1); } }, { passive: false });
+  setup();
+
+  // Si <ol id="tg-list" data-blog="..."> existe, usa las imágenes de la última entrada de ese blog
+  // y hace que el clic lleve a esa entrada.
+  var blog = list.getAttribute('data-blog');
+  if (!blog || !window.fetch) return;
+  var ORDER = ['cita', 'oraculo', 'filosofia', 'clasica'];
+  fetch('https://public-api.wordpress.com/rest/v1.1/sites/' + blog + '/posts/?number=1&fields=URL,date,title,content')
+    .then(function (r) { return r.ok ? r.json() : { posts: [] }; })
+    .then(function (j) {
+      var p = (j.posts || [])[0];
+      if (!p || !/^https:\/\//.test(p.URL || '')) return;
+      var srcs = [], re = /<img[^>]+src="(https:\/\/[^"]+)"/gi, m;
+      while ((m = re.exec(p.content || ''))) { var u = m[1].replace(/&amp;/g, '&').split('?')[0]; if (srcs.indexOf(u) < 0) srcs.push(u); }
+      if (!srcs.length) return;
+      function rank(u) { var f = u.split('/').pop().toLowerCase(); for (var k = 0; k < ORDER.length; k++) if (f.indexOf(ORDER[k]) === 0) return k; return 9; }
+      srcs.sort(function (a, b) { return rank(a) - rank(b); });
+      var title = (p.title || '').replace(/<[^>]+>/g, '').replace(/&[^;]+;/g, ' ').trim();
+      var names = ['Cita del día', 'Oráculo del día', 'Filosofía del día', 'Cita clásica del día'];
+      list.innerHTML = '';
+      srcs.slice(0, 6).forEach(function (u, k) {
+        var li = document.createElement('li'), img = document.createElement('img');
+        img.src = 'https://i0.wp.com/' + u.replace(/^https:\/\//, '') + '?w=900&quality=84';
+        img.width = 900; img.height = 900; img.alt = (names[rank(u)] || 'Imagen del día') + (title ? ' · ' + title : '');
+        if (k) img.loading = 'lazy';
+        li.appendChild(img); list.appendChild(li);
+      });
+      box.href = p.URL;
+      var more = document.getElementById('tg-more'); if (more) more.href = p.URL;
+      setup();
+    })
+    .catch(function () {});
 })();
