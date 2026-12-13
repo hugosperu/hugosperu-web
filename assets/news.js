@@ -213,3 +213,30 @@
   box.addEventListener('touchstart', function (e) { if (e.touches.length === 1) { e.preventDefault(); show(i + 1); } }, { passive: false });
   show(0);
 })();
+
+/* Tarjeta PODER SINDICAL: imagen, título y enlace de la última entrada con imagen del blog. */
+(function () {
+  var card = document.getElementById('ps-card');
+  var blog = card && card.getAttribute('data-blog');
+  if (!blog || !window.fetch) return;
+  function txt(h) { var d = document.createElement('div'); d.innerHTML = h || ''; return (d.textContent || '').replace(/\s+/g, ' ').trim(); }
+  fetch('https://public-api.wordpress.com/rest/v1.1/sites/' + blog + '/posts/?number=5&fields=URL,date,title,excerpt,featured_image,content')
+    .then(function (r) { return r.ok ? r.json() : { posts: [] }; })
+    .then(function (j) {
+      var p = null, img = null;
+      (j.posts || []).some(function (q) {
+        var u = q.featured_image || ((/<img[^>]+src="(https:\/\/[^"]+)"/i.exec(q.content || '') || [])[1] || '');
+        if (/^https:\/\//.test(q.URL || '') && /^https:\/\//.test(u)) { p = q; img = u.replace(/&amp;/g, '&').split('?')[0]; return true; }
+        return false;
+      });
+      if (!p) return;
+      var title = txt(p.title), ex = txt(p.excerpt);
+      document.getElementById('ps-img').src = 'https://i0.wp.com/' + img.replace(/^https:\/\//, '') + '?w=900&quality=84';
+      document.getElementById('ps-img').alt = 'Poder Sindical: ' + title;
+      document.getElementById('ps-link').href = p.URL;
+      document.getElementById('ps-more').href = p.URL;
+      var t = title.charAt(0) + title.slice(1).toLowerCase() + (ex ? '. ' + ex : '');
+      document.getElementById('ps-text').textContent = t.length > 260 ? t.slice(0, 257).replace(/\s+\S*$/, '') + '…' : t;
+    })
+    .catch(function () {});
+})();
