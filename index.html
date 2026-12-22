@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0b0d12">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/styles.css?v=20261206m">
-<link rel="stylesheet" href="/assets/news.css?v=20261222b">
+<link rel="stylesheet" href="/assets/news.css?v=20261222c">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PE">
 <meta property="og:title" content="HUGOSPERU · Noticias que importan, sin filtro">
@@ -67,18 +67,18 @@
   <section class="nhero" id="inicio">
     <div class="wrap nhero-grid">
       <h1 class="sr-only">HUGOSPERU: las noticias que importan. Sin filtro.</h1>
-      <!-- TELEGRAM: las 4 imágenes diarias de la carpeta CITA Y ORACULO (las mismas que salen en Telegram). Súbelas a img/telegram/ y cambia las líneas <li>. -->
-      <aside class="tgram" aria-label="Imágenes del día en Telegram">
-        <div class="cita-head"><span class="dot" aria-hidden="true"></span> CITA Y ORÁKULO · TELEGRAM</div>
-        <a class="tg-screen" href="https://t.me/hhuayhua" target="_blank" rel="noopener" id="tg-screen" title="Pasa el mouse para ver la siguiente imagen">
-          <ol class="tg-list" id="tg-list">
-            <li class="on"><img src="/img/telegram/ORACULO_2026-12-22.jpg" width="900" height="900" alt="Oráculo del día, 22 dic 2026"></li>
-            <li><img src="/img/telegram/FILOSOFIA_2026-12-22.jpg" width="900" height="900" loading="lazy" alt="Filosofía del día, 22 dic 2026"></li>
-            <li><img src="/img/telegram/CLASICA_2026-12-22.jpg" width="900" height="900" loading="lazy" alt="Cita clásica del día, 22 dic 2026"></li>
-          </ol>
-        </a>
-        <div class="pg-dots" id="tg-dots"></div>
-        <a class="cita-more" href="https://t.me/hhuayhua" target="_blank" rel="noopener">Síguenos en Telegram →</a>
+      <!-- TALENTO Y AUTOESTIMA: se actualiza sola con la última entrada con imagen de talentoyautoestima.wordpress.com (assets/news.js). Lo de abajo es el respaldo si el blog no responde. -->
+      <aside class="pglobal talento" aria-label="TALENTO Y AUTOESTIMA, última entrada del blog">
+        <div class="cita-head"><span class="dot" aria-hidden="true"></span> TALENTO Y AUTOESTIMA</div>
+        <div id="ps-card" data-blog="talentoyautoestima.wordpress.com" data-name="Talento y Autoestima">
+          <a class="jur-post" id="ps-link" href="https://talentoyautoestima.wordpress.com/2026/12/22/filosofia-22-de-diciembre-de-2026/" target="_blank" rel="noopener">
+            <img id="ps-img" src="https://i0.wp.com/talentoyautoestima.wordpress.com/wp-content/uploads/2026/12/oraculo_hugosperu_2026-12-22.jpg?w=900&amp;quality=84" width="1080" height="1080" alt="Talento y Autoestima: Filosofía · 22 de diciembre de 2026">
+          </a>
+          <div class="pg-art">
+            <p id="ps-text">Filosofía · 22 de diciembre de 2026</p>
+            <a class="pg-more" id="ps-more" href="https://talentoyautoestima.wordpress.com/2026/12/22/filosofia-22-de-diciembre-de-2026/" target="_blank" rel="noopener">Leer en WordPress →</a>
+          </div>
+        </div>
       </aside>
 
       <!-- POST DIARIO DE JURISPRUDENCIA: imagen del post de Facebook. Para cambiarla, sube la nueva a img/jurisprudencia/ y cambia el enlace y el texto. -->
@@ -250,6 +250,6 @@
 </footer>
 
 
-<script src="/assets/news.js?v=20261213f" defer></script>
+<script src="/assets/news.js?v=20261222c" defer></script>
 </body>
 </html>
