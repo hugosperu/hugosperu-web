@@ -214,7 +214,7 @@
   show(0);
 })();
 
-/* Tarjeta PODER SINDICAL: imagen, título y enlace de la última entrada con imagen del blog. */
+/* Tarjeta de blog WordPress (#ps-card, hoy Talento y Autoestima): imagen, título y enlace de la última entrada con imagen. */
 (function () {
   var card = document.getElementById('ps-card');
   var blog = card && card.getAttribute('data-blog');
@@ -232,7 +232,7 @@
       if (!p) return;
       var title = txt(p.title), ex = txt(p.excerpt);
       document.getElementById('ps-img').src = 'https://i0.wp.com/' + img.replace(/^https:\/\//, '') + '?w=900&quality=84';
-      document.getElementById('ps-img').alt = 'Poder Sindical: ' + title;
+      document.getElementById('ps-img').alt = (card.getAttribute('data-name') || 'Blog') + ': ' + title;
       document.getElementById('ps-link').href = p.URL;
       document.getElementById('ps-more').href = p.URL;
       var t = title.charAt(0) + title.slice(1).toLowerCase() + (ex ? '. ' + ex : '');
