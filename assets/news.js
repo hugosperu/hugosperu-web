@@ -233,8 +233,7 @@
       var title = txt(p.title), ex = txt(p.excerpt);
       document.getElementById('ps-img').src = 'https://i0.wp.com/' + img.replace(/^https:\/\//, '') + '?w=900&quality=84';
       document.getElementById('ps-img').alt = (card.getAttribute('data-name') || 'Blog') + ': ' + title;
-      document.getElementById('ps-link').href = p.URL;
-      document.getElementById('ps-more').href = p.URL;
+      /* Los enlaces van siempre a la portada del blog (pedido del usuario, 25 dic 2026). */
       var t = title.charAt(0) + title.slice(1).toLowerCase() + (ex ? '. ' + ex : '');
       document.getElementById('ps-text').textContent = t.length > 260 ? t.slice(0, 257).replace(/\s+\S*$/, '') + '…' : t;
     })
