@@ -262,7 +262,6 @@
     var i = document.getElementById('pe-img');
     i.src = img.replace(/\/s\d+(-[a-z]+)?\//, '/s900/');
     i.alt = 'Post Perú: ' + title;
-    document.getElementById('pe-link').href = link;
     document.getElementById('pe-more').href = link;
     document.getElementById('pe-text').textContent = t.length > 280 ? t.slice(0, 277).replace(/\s+\S*$/, '') + '…' : t;
   };
